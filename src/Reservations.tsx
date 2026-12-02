@@ -296,7 +296,7 @@ export function Favorites() {
           <div className={s.grid}>
             {savedPlaces.map(({ p, d }) => (
               <article className={s.place} key={p.id}>
-                <Link to={'/guia/' + d.id + '#lugares'}>
+                <Link to={'/guia/' + d.id + '/actividades/' + p.id}>
                   <span className={s.meta}>{d.name}</span>
                   <h3>{p.name}</h3>
                 </Link>

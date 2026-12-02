@@ -63,7 +63,7 @@ export function Home() {
             <Link
               className={s.idea}
               key={d.id}
-              to={'/guia/' + d.id + '#lugares'}
+              to={'/guia/' + d.id + '/actividades/' + d.places[0].id}
             >
               <span className={s.meta}>{d.name}</span>
               <h3>{d.places[0].name}</h3>
@@ -310,8 +310,11 @@ export function GuideDetail() {
         <div className={s.grid}>
           {dest.places.map((p) => (
             <article key={p.id} className={s.place}>
-              <h3>{p.name}</h3>
-              <p>{p.description}</p>
+              <Link to={'/guia/' + dest.id + '/actividades/' + p.id}>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+                <span className={s.textLink}>Ver actividad</span>
+              </Link>
               <Favorite id={'lugar:' + p.id} name={p.name} />
             </article>
           ))}
@@ -326,6 +329,41 @@ export function GuideDetail() {
             ))}
         </div>
       </Section>
+    </>
+  )
+}
+export function ActivityPage() {
+  const { id, activityId } = useParams()
+  const dest = destinations.find((item) => item.id === id)
+  const place = dest?.places.find((item) => item.id === activityId)
+  if (!dest || !place) return <Missing />
+  return (
+    <>
+      <Link className={s.textLink} to={'/guia/' + dest.id + '#lugares'}>
+        Volver a las actividades de {dest.name}
+      </Link>
+      <article className={s.activityDetail}>
+        <img src={photo(place.image)} alt={place.alt} />
+        <div className={s.stack}>
+          <div>
+            <span className={s.meta}>
+              {dest.name} · {dest.province}
+            </span>
+            <div className={s.sectionTitle}>
+              <h1>{place.name}</h1>
+              <Favorite id={'lugar:' + place.id} name={place.name} />
+            </div>
+          </div>
+          <section>
+            <h2>Qué hacer</h2>
+            <p>{place.experience}</p>
+          </section>
+          <section>
+            <h2>Para organizar la visita</h2>
+            <p>{place.tip}</p>
+          </section>
+        </div>
+      </article>
     </>
   )
 }

@@ -14,7 +14,14 @@ import '@fontsource/montserrat/latin-500.css'
 import '@fontsource/montserrat/latin-600.css'
 import '@fontsource/montserrat/latin-700.css'
 import { Icon } from './components'
-import { Guide, GuideDetail, Home, Missing, SearchPage } from './Explore'
+import {
+  ActivityPage,
+  Guide,
+  GuideDetail,
+  Home,
+  Missing,
+  SearchPage,
+} from './Explore'
 import { BookingPage, Favorites, StayPage, Trips } from './Reservations'
 import s from './App.module.css'
 
@@ -70,6 +77,10 @@ function Shell() {
           <Route path="/alojamientos/:id" element={<StayPage />} />
           <Route path="/guia" element={<Guide />} />
           <Route path="/guia/:id" element={<GuideDetail />} />
+          <Route
+            path="/guia/:id/actividades/:activityId"
+            element={<ActivityPage />}
+          />
           <Route path="/favoritos" element={<Favorites />} />
           <Route path="/mis-viajes" element={<Trips />} />
           <Route path="/mis-viajes/:id" element={<BookingPage />} />

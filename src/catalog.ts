@@ -1,4 +1,12 @@
-export type Place = { id: string; name: string; description: string }
+export type Place = {
+  id: string
+  name: string
+  description: string
+  image: string
+  alt: string
+  experience: string
+  tip: string
+}
 export type Destination = {
   id: string
   name: string
@@ -20,12 +28,22 @@ export const destinations: Destination[] = [
     places: [
       {
         id: 'campanario',
+        image: 'bariloche',
+        alt: 'Lagos de Bariloche vistos desde el Cerro Campanario',
+        experience:
+          'Desde la cumbre, recorré los distintos balcones para comparar las vistas de los lagos y reconocer las siluetas de la cordillera. Si te gusta la fotografía, buscá también los encuadres entre los árboles.',
+        tip: 'Podés organizar la subida a pie o en aerosilla. Si elegís la aerosilla, consultá su funcionamiento antes de salir.',
         name: 'Cerro Campanario',
         description:
           'Subí al mirador para ver los lagos y las montañas de Circuito Chico.',
       },
       {
         id: 'nahuel-huapi',
+        image: 'nahuel-huapi',
+        alt: 'Vista del lago Nahuel Huapi',
+        experience:
+          'Empezá por la costanera de Bariloche y seguí a pie junto al agua. Alterná los puntos panorámicos con una parada en una playa de piedra para mirar los cambios de luz sobre el lago.',
+        tip: 'Elegí un tramo de costa según el tiempo disponible y llevá abrigo para el viento.',
         name: 'Lago Nahuel Huapi',
         description:
           'Recorré la costa y hacé una pausa en sus playas de piedra.',
@@ -42,12 +60,22 @@ export const destinations: Destination[] = [
     places: [
       {
         id: 'san-martin',
+        image: 'san-martin',
+        alt: 'Parque General San Martín en Mendoza',
+        experience:
+          'Entrá por los portones del parque y caminá hacia el lago. El paseo combina avenidas arboladas, el rosedal y sectores donde sentarse a descansar junto al agua.',
+        tip: 'Para un paseo corto, concentrá la visita en el lago y sus jardines.',
         name: 'Parque General San Martín',
         description:
           'Caminá junto al lago y descubrí las arboledas del parque.',
       },
       {
         id: 'maipu',
+        image: 'maipu',
+        alt: 'Viñedos de Maipú',
+        experience:
+          'Elegí una bodega de Maipú y recorré los viñedos con un guía. Según la visita, podés conocer la elaboración del vino, entrar a la sala de barricas y terminar con una degustación.',
+        tip: 'Coordiná el turno y el traslado con anticipación. Las distancias entre bodegas pueden ser largas a pie.',
         name: 'Maipú',
         description:
           'Explorá los caminos del vino y reservá una visita a una bodega.',
@@ -65,15 +93,116 @@ export const destinations: Destination[] = [
     places: [
       {
         id: 'beagle',
+        image: 'ushuaia',
+        alt: 'Vista de Ushuaia desde el canal Beagle',
+        experience:
+          'Desde el puerto de Ushuaia salen navegaciones para observar la costa desde el agua. Algunos circuitos pasan por islotes con aves marinas y por el faro Les Éclaireurs.',
+        tip: 'Compará el itinerario de cada operador y confirmá la salida según el viento.',
         name: 'Canal Beagle',
         description:
           'Acercate al puerto para conocer las opciones de navegación por el canal.',
       },
       {
         id: 'parque-fueguino',
+        image: 'parque-fueguino',
+        alt: 'Paisaje del Parque Nacional Tierra del Fuego',
+        experience:
+          'Acercate a Bahía Lapataia para caminar por las pasarelas y mirar el encuentro del bosque con el agua. Si querés extender el paseo, elegí uno de los senderos señalizados del parque.',
+        tip: 'Consultá en el ingreso qué senderos están habilitados y coordiná el transporte de regreso.',
         name: 'Parque Nacional Tierra del Fuego',
         description:
           'Elegí un sendero y recorré los bosques y la costa fueguina.',
+      },
+    ],
+  },
+  {
+    id: 'salta',
+    name: 'Salta',
+    province: 'Salta',
+    wikidataId: 'Q36307',
+    description: 'Miradores del valle y paseos por el casco histórico.',
+    image: 'salta',
+    places: [
+      {
+        id: 'cerro-san-bernardo',
+        image: 'cerro-san-bernardo',
+        alt: 'Cerro San Bernardo en Salta',
+        experience:
+          'Desde la cima podés seguir con la vista la cuadrícula de Salta y el valle que la rodea. Recorré los miradores y buscá las plazas e iglesias que conociste en el centro.',
+        tip: 'Podés subir por las escalinatas o consultar el servicio de teleférico desde el parque San Martín.',
+        name: 'Cerro San Bernardo',
+        description: 'Subí a los miradores para descubrir Salta desde arriba.',
+      },
+      {
+        id: 'plaza-9-julio',
+        image: 'plaza-9-julio',
+        alt: 'Plaza 9 de Julio de Salta',
+        experience:
+          'Dale una vuelta a la plaza bajo las recovas. En un mismo paseo podés observar las fachadas de la Catedral y el Cabildo y detenerte en los cafés que rodean el centro histórico.',
+        tip: 'Si querés entrar a los museos o a la Catedral, consultá los horarios de visita de ese día.',
+        name: 'Plaza 9 de Julio',
+        description: 'Explorá el centro histórico alrededor de la plaza.',
+      },
+    ],
+  },
+  {
+    id: 'iguazu',
+    name: 'Puerto Iguazú',
+    province: 'Misiones',
+    wikidataId: 'Q55378',
+    description:
+      'Selva misionera, grandes saltos de agua y caminos junto al río.',
+    image: 'iguazu',
+    places: [
+      {
+        id: 'cataratas',
+        image: 'cataratas',
+        alt: 'Saltos de las Cataratas del Iguazú',
+        experience:
+          'Recorré las pasarelas del Parque Nacional Iguazú. El Circuito Superior ofrece vistas desde arriba de los saltos, mientras que el Inferior permite acercarse desde otros ángulos entre la vegetación.',
+        tip: 'Consultá los circuitos habilitados antes de ir y protegé el teléfono de las salpicaduras.',
+        name: 'Cataratas del Iguazú',
+        description: 'Caminá por las pasarelas entre la selva y los saltos.',
+      },
+      {
+        id: 'hito-tres-fronteras',
+        image: 'hito-tres-fronteras',
+        alt: 'Mirador del Hito Tres Fronteras',
+        experience:
+          'Desde el mirador observá la confluencia de los ríos Iguazú y Paraná. Buscá en las orillas opuestas los hitos de Brasil y Paraguay y recorré el paseo costero junto al monumento argentino.',
+        tip: 'La última luz del día cambia el color de los ríos. Elegí un punto con vista despejada para sacar fotos.',
+        name: 'Hito Tres Fronteras',
+        description: 'Contemplá el encuentro de dos ríos y tres países.',
+      },
+    ],
+  },
+  {
+    id: 'calafate',
+    name: 'El Calafate',
+    province: 'Santa Cruz',
+    wikidataId: 'Q81561',
+    description: 'Glaciares, humedales y estepa junto al lago Argentino.',
+    image: 'calafate',
+    places: [
+      {
+        id: 'perito-moreno',
+        image: 'perito-moreno',
+        alt: 'Vista del glaciar Perito Moreno',
+        experience:
+          'En el Parque Nacional Los Glaciares, recorré las pasarelas frente al glaciar. Los balcones a distintas alturas permiten apreciar el frente de hielo, sus grietas y la escala de las paredes sobre el lago.',
+        tip: 'Elegí los balcones según el desnivel que quieras recorrer y organizá el traslado desde El Calafate.',
+        name: 'Glaciar Perito Moreno',
+        description: 'Observá el frente del glaciar desde las pasarelas.',
+      },
+      {
+        id: 'laguna-nimez',
+        image: 'laguna-nimez',
+        alt: 'Humedal de la reserva Laguna Nimez',
+        experience:
+          'Recorré el sendero de la reserva junto a las lagunas y detenete en los observatorios. Con paciencia podés distinguir aves acuáticas en los juncos y, según la época, flamencos.',
+        tip: 'Llevá binoculares si tenés y mantenete en el sendero para observar las aves a distancia.',
+        name: 'Laguna Nimez',
+        description: 'Descubrí las aves del humedal en un paseo a pie.',
       },
     ],
   },
@@ -199,6 +328,157 @@ export const stays: Stay[] = [
     amenities: ['Wi-Fi', 'Desayuno'],
     review:
       'La ubicación nos permitió caminar hasta el puerto con tranquilidad.',
+  },
+  {
+    id: 'bosque-bonito',
+    destination: 'bariloche',
+    name: 'Hostería Bosque Bonito',
+    area: 'Playa Bonita',
+    kind: 'Hostería',
+    image: 'hosteria',
+    capacity: 3,
+    price: 94000,
+    room: 'Habitación triple',
+    description:
+      'Una base tranquila cerca de la costa oeste con desayuno antes de salir al lago.',
+    review: 'El desayuno nos vino muy bien antes de salir a caminar.',
+    rating: 9,
+    reviews: 40,
+    amenities: ['Wi-Fi', 'Desayuno'],
+  },
+  {
+    id: 'terraza-cuyana',
+    destination: 'mendoza',
+    name: 'Terraza Cuyana',
+    area: 'Quinta Sección',
+    kind: 'Departamento',
+    image: 'departamento',
+    capacity: 4,
+    price: 91000,
+    room: 'Departamento familiar',
+    description:
+      'Departamento con cocina cerca de los paseos arbolados de la ciudad.',
+    review: 'Nos gustó poder cocinar y visitar el parque a pie.',
+    rating: 9.1,
+    reviews: 43,
+    amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
+  },
+  {
+    id: 'cabana-andina',
+    destination: 'ushuaia',
+    name: 'Cabaña Andina',
+    area: 'Valle de Andorra',
+    kind: 'Cabaña',
+    image: 'cabana',
+    capacity: 5,
+    price: 132000,
+    room: 'Cabaña de dos dormitorios',
+    description:
+      'Una cabaña con cocina y lugar para dejar el auto entre salidas al valle.',
+    review: 'Tuvimos espacio para los abrigos y el equipaje de todos.',
+    rating: 9.2,
+    reviews: 46,
+    amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
+  },
+  {
+    id: 'casona-del-valle',
+    destination: 'salta',
+    name: 'Casona del Valle',
+    area: 'Centro histórico',
+    kind: 'Hostería',
+    image: 'hosteria',
+    capacity: 2,
+    price: 79000,
+    room: 'Habitación doble',
+    description:
+      'Hostería con patio para descansar después de recorrer las recovas del centro.',
+    review: 'Aprovechamos el patio al volver de la plaza.',
+    rating: 9,
+    reviews: 49,
+    amenities: ['Wi-Fi', 'Desayuno'],
+  },
+  {
+    id: 'balcon-san-bernardo',
+    destination: 'salta',
+    name: 'Balcón San Bernardo',
+    area: 'Portezuelo',
+    kind: 'Departamento',
+    image: 'departamento',
+    capacity: 4,
+    price: 87000,
+    room: 'Departamento familiar',
+    description: 'Una opción con cocina propia para recorrer Salta en familia.',
+    review: 'La cocina fue práctica para organizar nuestra estadía.',
+    rating: 9.1,
+    reviews: 52,
+    amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
+  },
+  {
+    id: 'posada-lapachos',
+    destination: 'iguazu',
+    name: 'Posada Los Lapachos',
+    area: 'Puerto Iguazú',
+    kind: 'Hostería',
+    image: 'hosteria',
+    capacity: 3,
+    price: 89000,
+    room: 'Habitación triple',
+    description:
+      'Posada con desayuno y jardín para descansar al volver de las cataratas.',
+    review: 'Pudimos desayunar antes de ir al parque.',
+    rating: 9.2,
+    reviews: 55,
+    amenities: ['Wi-Fi', 'Desayuno'],
+  },
+  {
+    id: 'casa-del-monte',
+    destination: 'iguazu',
+    name: 'Casa del Monte',
+    area: 'Zona de quintas',
+    kind: 'Casa',
+    image: 'chalet',
+    capacity: 6,
+    price: 138000,
+    room: 'Casa completa',
+    description:
+      'Casa con cocina amplia y estacionamiento para grupos que recorren Misiones.',
+    review: 'Compartimos la cena cómodamente entre seis.',
+    rating: 9,
+    reviews: 58,
+    amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
+  },
+  {
+    id: 'lago-austral',
+    destination: 'calafate',
+    name: 'Hotel Lago Austral',
+    area: 'Centro de El Calafate',
+    kind: 'Hotel',
+    image: 'hotel',
+    capacity: 2,
+    price: 115000,
+    room: 'Habitación doble',
+    description:
+      'Hotel céntrico con desayuno para quienes salen temprano hacia los glaciares.',
+    review: 'Tuvimos restaurantes cerca y una habitación tranquila.',
+    rating: 9.1,
+    reviews: 61,
+    amenities: ['Wi-Fi', 'Desayuno'],
+  },
+  {
+    id: 'cabana-estepa',
+    destination: 'calafate',
+    name: 'Cabaña de la Estepa',
+    area: 'Bahía Redonda',
+    kind: 'Cabaña',
+    image: 'cabana',
+    capacity: 4,
+    price: 128000,
+    room: 'Cabaña familiar',
+    description: 'Cabaña equipada para pasar varios días cerca de la bahía.',
+    review: 'El estacionamiento fue útil para nuestras excursiones.',
+    rating: 9.2,
+    reviews: 64,
+    amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
   },
 ]
 
