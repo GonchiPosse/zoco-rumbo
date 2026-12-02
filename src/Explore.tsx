@@ -13,6 +13,7 @@ import {
 import { useSaved } from './storage'
 import { results } from './travel'
 import { SelectField } from './Fields'
+import { SeasonalGuide } from './SeasonalGuide'
 import s from './App.module.css'
 
 export function Home() {
@@ -255,6 +256,7 @@ function DestinationFacts({ dest }: { dest: Destination }) {
   return (
     <section className={s.panel}>
       <h2>Información del destino</h2>
+      <SeasonalGuide destination={dest.id} />
       <div aria-live="polite">
         {state.loading ? (
           <p>Consultando Wikidata…</p>

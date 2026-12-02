@@ -770,3 +770,27 @@
     grid-template-columns: 1fr;
   }
 }
+.seasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 15px;
+  margin-block: 14px;
+}
+.seasons > div {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 10px;
+}
+.seasons dt {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.seasons small {
+  display: block;
+  color: var(--secondary);
+  font-weight: 400;
+}
+.seasons dd {
+  margin: 3px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
