@@ -5,6 +5,7 @@
   --border: #bdbdbd;
   --surface: #fafafa;
   --muted: #9f9f9f;
+  --action-green: #657000;
   font-family: Montserrat, sans-serif;
   color: var(--ink);
   background: var(--surface);
@@ -266,8 +267,9 @@
   text-decoration: none;
 }
 .primary {
-  background: var(--accent);
-  color: var(--ink);
+  background: var(--action-green);
+  color: #fff;
+  font-weight: 700;
   border: 1px solid transparent;
 }
 .secondary {
@@ -302,7 +304,7 @@
 .sectionTitle .textLink {
   white-space: nowrap;
 }
-.sectionTitle > label {
+.sectionTitle > :last-child:has(button[aria-haspopup='listbox']) {
   min-width: 170px;
 }
 .grid {
@@ -699,14 +701,14 @@
     gap: 15px;
     padding: 15px;
   }
-  .search > label:first-child,
+  .search > :first-child,
   .search > .primary {
     grid-column: 1/-1;
   }
   .search > .primary {
     width: 100%;
   }
-  .search > label:nth-child(4) {
+  .search > :nth-child(4) {
     grid-column: 1/-1;
   }
   .grid,
@@ -717,7 +719,7 @@
     flex-wrap: wrap;
     gap: 10px;
   }
-  .sectionTitle > label {
+  .sectionTitle > :last-child:has(button[aria-haspopup='listbox']) {
     min-width: 0;
   }
   .footer {
@@ -733,6 +735,16 @@
 }
 .mobileReserve {
   display: none;
+}
+@media (min-width: 541px) and (max-width: 640px) {
+  .search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 389px) {
+  .search > * {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 760px) {
   .mobileReserve {

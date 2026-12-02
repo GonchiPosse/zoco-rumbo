@@ -1,5 +1,6 @@
 import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
+import { I18nProvider } from 'react-aria-components'
 import {
   BrowserRouter,
   Link,
@@ -88,8 +89,10 @@ function Shell() {
 }
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
-      <Shell />
-    </BrowserRouter>
+    <I18nProvider locale="es-AR">
+      <BrowserRouter>
+        <Shell />
+      </BrowserRouter>
+    </I18nProvider>
   </StrictMode>,
 )

@@ -1,0 +1,201 @@
+.field {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+.field > label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.trigger,
+.dateGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.trigger {
+  text-align: left;
+}
+.trigger svg,
+.openCalendar {
+  flex-shrink: 0;
+}
+.trigger[data-hovered],
+.dateGroup[data-focus-within],
+.trigger[aria-expanded='true'] {
+  border-color: var(--ink);
+}
+.dateGroup {
+  gap: 0;
+  padding-inline: 8px 2px;
+}
+.segments {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.segment {
+  border-radius: 3px;
+}
+.segment[data-placeholder] {
+  color: var(--secondary);
+}
+.segment[data-focused] {
+  background: var(--ink);
+  color: white;
+  outline: none;
+}
+.openCalendar,
+.monthButton {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  width: 34px;
+  height: 36px;
+  padding: 0;
+}
+.openCalendar[data-hovered],
+.monthButton[data-hovered] {
+  background: color-mix(in srgb, var(--border) 27%, var(--surface));
+}
+.menu,
+.calendarPanel {
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  overflow: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: 0 6px 22px rgb(45 48 53 / 14%);
+}
+.menu {
+  width: var(--trigger-width);
+  min-width: min(10rem, calc(100vw - 24px));
+  padding: 5px;
+}
+.list,
+.dialog {
+  outline: none;
+}
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  outline: none;
+}
+.option[data-selected] {
+  font-weight: 700;
+}
+.option[data-selected],
+.day[data-selected] {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface));
+}
+.option[data-focused],
+.day[data-hovered] {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.calendarPanel {
+  width: min(20rem, calc(100vw - 24px));
+  padding: 12px;
+}
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+.month {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.month::first-letter {
+  text-transform: uppercase;
+}
+.monthButton {
+  border: 1px solid var(--border);
+}
+.monthButton[data-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+.grid {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 2px;
+}
+.grid td {
+  padding: 0;
+}
+.weekday {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+.day {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.day[data-today] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.day[data-selected] {
+  background: var(--action-green);
+  color: white;
+  font-weight: 700;
+}
+.day[data-disabled] {
+  color: var(--muted);
+  cursor: default;
+}
+.day[data-outside-month] {
+  visibility: hidden;
+}
+.day[data-focus-visible],
+.trigger[data-focus-visible],
+.monthButton[data-focus-visible],
+.openCalendar[data-focus-visible] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.clear {
+  display: block;
+  margin-top: 8px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font-weight: 600;
+  text-decoration: underline;
+}

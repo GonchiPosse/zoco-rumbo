@@ -12,6 +12,7 @@ import {
 } from './components'
 import { useSaved } from './storage'
 import { results } from './travel'
+import { SelectField } from './Fields'
 import s from './App.module.css'
 
 export function Home() {
@@ -109,41 +110,39 @@ export function SearchPage() {
           Filtros
         </summary>
         <div className={s.filterRow}>
-          <label>
-            Precio máximo por noche
-            <select
-              value={params.get('precio') || ''}
-              onChange={(e) => filter('precio', e.target.value)}
-            >
-              <option value="">Cualquier precio</option>
-              <option value="85000">$ 85.000</option>
-              <option value="105000">$ 105.000</option>
-              <option value="125000">$ 125.000</option>
-            </select>
-          </label>
-          <label>
-            Calificación mínima
-            <select
-              value={params.get('puntaje') || ''}
-              onChange={(e) => filter('puntaje', e.target.value)}
-            >
-              <option value="">Todas</option>
-              <option value="9">9 o más</option>
-              <option value="9.5">9,5 o más</option>
-            </select>
-          </label>
-          <label>
-            Tipo de alojamiento
-            <select
-              value={params.get('tipo') || ''}
-              onChange={(e) => filter('tipo', e.target.value)}
-            >
-              <option value="">Todos</option>
-              {[...new Set(stays.map((x) => x.kind))].map((k) => (
-                <option key={k}>{k}</option>
-              ))}
-            </select>
-          </label>
+          <SelectField
+            label="Precio máximo por noche"
+            value={params.get('precio') || ''}
+            onChange={(v) => filter('precio', v)}
+            choices={[
+              { value: '', label: 'Cualquier precio' },
+              { value: '85000', label: '$ 85.000' },
+              { value: '105000', label: '$ 105.000' },
+              { value: '125000', label: '$ 125.000' },
+            ]}
+          />
+          <SelectField
+            label="Calificación mínima"
+            value={params.get('puntaje') || ''}
+            onChange={(v) => filter('puntaje', v)}
+            choices={[
+              { value: '', label: 'Todas' },
+              { value: '9', label: '9 o más' },
+              { value: '9.5', label: '9,5 o más' },
+            ]}
+          />
+          <SelectField
+            label="Tipo de alojamiento"
+            value={params.get('tipo') || ''}
+            onChange={(v) => filter('tipo', v)}
+            choices={[
+              { value: '', label: 'Todos' },
+              ...[...new Set(stays.map((x) => x.kind))].map((kind) => ({
+                value: kind,
+                label: kind,
+              })),
+            ]}
+          />
           <fieldset>
             <legend>Servicios</legend>
             {['Wi-Fi', 'Cocina', 'Desayuno', 'Estacionamiento'].map((k) => (
@@ -166,17 +165,16 @@ export function SearchPage() {
         <h2 aria-live="polite">
           {list.length} {list.length === 1 ? 'alojamiento' : 'alojamientos'}
         </h2>
-        <label>
-          Ordenar por
-          <select
-            value={params.get('orden') || ''}
-            onChange={(e) => filter('orden', e.target.value)}
-          >
-            <option value="">Popularidad</option>
-            <option value="precio">Menor precio</option>
-            <option value="puntaje">Mejor calificación</option>
-          </select>
-        </label>
+        <SelectField
+          label="Ordenar por"
+          value={params.get('orden') || ''}
+          onChange={(v) => filter('orden', v)}
+          choices={[
+            { value: '', label: 'Popularidad' },
+            { value: 'precio', label: 'Menor precio' },
+            { value: 'puntaje', label: 'Mejor calificación' },
+          ]}
+        />
       </div>
       {list.length ? (
         <div className={s.grid}>

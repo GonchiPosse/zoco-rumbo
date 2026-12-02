@@ -10,6 +10,7 @@ import {
 } from './catalog'
 import { dateError, readSearch, setSearch, today, type Dates } from './travel'
 import { toggleFavorite, useSaved } from './storage'
+import { DateField, SelectField } from './Fields'
 import s from './App.module.css'
 
 export function Icon({
@@ -167,39 +168,28 @@ export function DateFields({
 }) {
   return (
     <>
-      <label>
-        Entrada
-        <input
-          type="date"
-          min={today()}
-          value={value.arrival}
-          onChange={(e) => onChange({ ...value, arrival: e.target.value })}
-        />
-      </label>
-      <label>
-        Salida
-        <input
-          type="date"
-          min={value.arrival || today()}
-          value={value.departure}
-          onChange={(e) => onChange({ ...value, departure: e.target.value })}
-        />
-      </label>
-      <label>
-        Huéspedes
-        <select
-          value={value.guests}
-          onChange={(e) =>
-            onChange({ ...value, guests: Number(e.target.value) })
-          }
-        >
-          {[1, 2, 3, 4, 5, 6].map((n) => (
-            <option key={n} value={n}>
-              {n} {n === 1 ? 'persona' : 'personas'}
-            </option>
-          ))}
-        </select>
-      </label>
+      <DateField
+        label="Entrada"
+        value={value.arrival}
+        minimum={today()}
+        onChange={(arrival) => onChange({ ...value, arrival })}
+      />
+      <DateField
+        label="Salida"
+        value={value.departure}
+        minimum={value.arrival >= today() ? value.arrival : today()}
+        afterMinimum={value.arrival >= today()}
+        onChange={(departure) => onChange({ ...value, departure })}
+      />
+      <SelectField
+        label="Huéspedes"
+        value={String(value.guests)}
+        choices={[1, 2, 3, 4, 5, 6].map((n) => ({
+          value: String(n),
+          label: n + (n === 1 ? ' persona' : ' personas'),
+        }))}
+        onChange={(guests) => onChange({ ...value, guests: Number(guests) })}
+      />
     </>
   )
 }
@@ -223,20 +213,15 @@ export function TripSearch({
       aria-label="Buscar alojamiento"
       onSubmit={submit}
     >
-      <label>
-        Destino
-        <select
-          value={value.destination}
-          onChange={(e) => setValue({ ...value, destination: e.target.value })}
-        >
-          <option value="">Todos los destinos</option>
-          {destinations.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name}
-            </option>
-          ))}
-        </select>
-      </label>
+      <SelectField
+        label="Destino"
+        value={value.destination}
+        choices={[
+          { value: '', label: 'Todos los destinos' },
+          ...destinations.map((d) => ({ value: d.id, label: d.name })),
+        ]}
+        onChange={(destination) => setValue({ ...value, destination })}
+      />
       <DateFields
         value={value}
         onChange={(dates) => setValue({ ...value, ...dates })}
