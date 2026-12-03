@@ -10,6 +10,7 @@
 }
 .trigger,
 .dateGroup {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -198,4 +199,10 @@
   color: var(--secondary);
   font-weight: 600;
   text-decoration: underline;
+}
+.openCalendar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
 }
