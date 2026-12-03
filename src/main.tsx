@@ -34,8 +34,6 @@ function Shell() {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [pathname, hash])
-  const navClass = ({ isActive }: { isActive: boolean }) =>
-    isActive ? s.active : undefined
   return (
     <>
       <a href="#contenido" className={s.skip}>
@@ -48,22 +46,18 @@ function Shell() {
             <span>Rumbo</span>
           </Link>
           <nav aria-label="Principal">
-            <NavLink className={navClass} to="/" end>
+            <NavLink to="/" end>
               Inicio
             </NavLink>
-            <NavLink className={navClass} to="/alojamientos">
-              Alojamientos
-            </NavLink>
-            <NavLink className={navClass} to="/guia">
-              Guía turística
-            </NavLink>
+            <NavLink to="/alojamientos">Alojamientos</NavLink>
+            <NavLink to="/guia">Guía turística</NavLink>
           </nav>
           <nav aria-label="Personal">
-            <NavLink className={navClass} to="/favoritos">
+            <NavLink to="/favoritos">
               <Icon name="heart" />
               Favoritos
             </NavLink>
-            <NavLink className={navClass} to="/mis-viajes">
+            <NavLink to="/mis-viajes">
               <Icon name="trip" />
               Mis viajes
             </NavLink>
@@ -91,10 +85,7 @@ function Shell() {
           <Route path="*" element={<Missing />} />
         </Routes>
       </main>
-      <footer className={s.footer}>
-        <span>Zoco Rumbo</span>
-        <a href="/fotos/creditos.txt">Créditos de fotografía</a>
-      </footer>
+      <footer className={s.footer}>Zoco Rumbo</footer>
     </>
   )
 }

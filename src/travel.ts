@@ -76,20 +76,32 @@ export function setSearch(params: URLSearchParams, s: Search) {
 export function results(params: URLSearchParams, bookings: Booking[]) {
   const search = readSearch(params)
   if (dateError(search)) return []
-  const filtered = stays.filter(
+  const availableStays = stays.filter(
     (stay) =>
       (!search.destination || stay.destination === search.destination) &&
-      available(stay, search, bookings) &&
-      (!params.get('tipo') || params.get('tipo') === stay.kind) &&
-      (!params.get('precio') || stay.price <= Number(params.get('precio'))) &&
-      stay.rating >= Number(params.get('puntaje') || 0) &&
-      params
-        .getAll('servicio')
-        .every((service) => stay.amenities.includes(service)),
+      available(stay, search, bookings),
+  )
+  return filterStays(availableStays, params)
+}
+
+export function filterStays(candidates: Stay[], params: URLSearchParams) {
+  const kind = params.get('tipo')
+  const maxPrice = params.get('precio')
+  const minRating = Number(params.get('puntaje') || 0)
+  const services = params.getAll('servicio')
+  const order = params.get('orden')
+  const filtered = candidates.filter(
+    (stay) =>
+      (!kind || stay.kind === kind) &&
+      (!maxPrice || stay.price <= Number(maxPrice)) &&
+      stay.rating >= minRating &&
+      services.every((service) => stay.amenities.includes(service)),
   )
   return filtered.sort((a, b) => {
-    if (params.get('orden') === 'precio') return a.price - b.price
-    if (params.get('orden') === 'puntaje') return b.rating - a.rating
+    if (order === 'precio') return a.price - b.price
+    if (order === 'precio-desc') return b.price - a.price
+    if (order === 'puntaje') return b.rating - a.rating
+    if (order === 'puntaje-asc') return a.rating - b.rating
     return b.reviews - a.reviews
   })
 }

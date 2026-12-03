@@ -12,7 +12,7 @@ import { BookingPage, Favorites, StayPage } from './Reservations'
 import { Favorite } from './components'
 import { GuideDetail } from './Explore'
 import { book } from './storage'
-import { dateError, nights, results } from './travel'
+import { dateError, filterStays, nights, results } from './travel'
 
 const dates = { arrival: '2092-02-28', departure: '2092-03-01', guests: 2 }
 beforeEach(() => localStorage.clear())
@@ -48,7 +48,20 @@ describe('fechas y búsqueda', () => {
     expect(results(new URLSearchParams('orden=puntaje'), [])[0].rating).toBe(
       9.6,
     )
+    expect(results(new URLSearchParams('orden=precio-desc'), [])[0].price).toBe(
+      146000,
+    )
+    expect(results(new URLSearchParams('orden=puntaje-asc'), [])[0].rating).toBe(
+      8.9,
+    )
     expect(results(new URLSearchParams(), [])[0].reviews).toBe(134)
+  })
+  it('restringe los filtros a los alojamientos de la localidad', () => {
+    const local = stays.filter((stay) => stay.destination === 'bariloche')
+    const params = new URLSearchParams('precio=85000&servicio=Cocina')
+    expect(filterStays(local, params).map((stay) => stay.id)).toEqual([
+      'mirador-del-lago',
+    ])
   })
 })
 describe('reservas y favoritos', () => {

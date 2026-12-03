@@ -86,6 +86,27 @@
   border-radius: 15px;
   box-shadow: 0 6px 22px rgb(45 48 53 / 14%);
 }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.menu, .calendarPanel)[data-entering] {
+    --opening-offset: -6px;
+    transform-origin: top;
+    animation: unfold 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+  :is(.menu, .calendarPanel)[data-entering][data-placement='top'] {
+    --opening-offset: 6px;
+    transform-origin: bottom;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0.25;
+    transform: translateY(var(--opening-offset)) scaleY(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
 .menu {
   width: var(--trigger-width);
   min-width: min(10rem, calc(100vw - 24px));
@@ -205,4 +226,55 @@
   position: absolute;
   inset: 0;
   cursor: pointer;
+}
+.searchField {
+  position: relative;
+  gap: 0;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+}
+.searchField[data-open] {
+  border-color: var(--action-green);
+  background-color: color-mix(in srgb, var(--accent) 16%, white);
+}
+@media (hover: hover) {
+  .searchField:hover:not([data-open]) {
+    background-color: color-mix(in srgb, var(--border) 18%, white);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .searchField {
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+}
+.searchLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.searchField :is(.trigger, .dateGroup) {
+  position: static;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+}
+.searchField .trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.searchField .trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.searchField .openCalendar {
+  width: 25px;
+  height: 25px;
+}
+.searchField :is(.trigger, .openCalendar) svg {
+  width: 15px;
+  height: 15px;
 }

@@ -54,26 +54,37 @@ function Glyph({
 }
 
 type Choice = { value: string; label: string }
+export type FieldOverlay = {
+  isOpen: boolean
+  onOpenChange: (open: boolean) => void
+}
+
 export function SelectField({
   label,
   value,
   choices,
   onChange,
+  overlay,
+  onConfirm,
 }: {
   label: string
   value: string
   choices: Choice[]
   onChange: (value: string) => void
+  overlay?: FieldOverlay
+  onConfirm?: () => void
 }) {
   return (
     <Select
-      className={s.field}
+      className={overlay ? `${s.field} ${s.searchField}` : s.field}
+      {...overlay}
+      shouldCloseOnSelect={!onConfirm}
       selectedKey={'option:' + value}
       onSelectionChange={(key) => {
         if (typeof key === 'string') onChange(key.slice('option:'.length))
       }}
     >
-      <Label>{label}</Label>
+      <Label className={overlay ? s.searchLabel : undefined}>{label}</Label>
       <Button className={s.trigger}>
         <SelectValue />
         <Glyph kind="down" />
@@ -86,6 +97,7 @@ export function SelectField({
               id={'option:' + item.value}
               textValue={item.label}
               className={s.option}
+              onPress={onConfirm}
             >
               {({ isSelected }) => (
                 <>
@@ -115,25 +127,39 @@ export function DateField({
   minimum,
   afterMinimum = false,
   onChange,
+  overlay,
+  onConfirm,
 }: {
   label: string
   value: string
   minimum: string
   afterMinimum?: boolean
   onChange: (value: string) => void
+  overlay?: FieldOverlay
+  onConfirm?: () => void
 }) {
   const [open, setOpen] = useState(false)
-  const min = asDate(minimum)
+  const { isOpen, onOpenChange } = overlay ?? {
+    isOpen: open,
+    onOpenChange: setOpen,
+  }
+  const limit = asDate(minimum)
+  const min = limit && afterMinimum ? limit.add({ days: 1 }) : limit
   return (
     <DatePicker
-      className={s.field}
+      className={overlay ? `${s.field} ${s.searchField}` : s.field}
       value={asDate(value)}
-      minValue={min && afterMinimum ? min.add({ days: 1 }) : (min ?? undefined)}
-      isOpen={open}
-      onOpenChange={setOpen}
-      onChange={(date) => onChange(date?.toString() ?? '')}
+      minValue={min ?? undefined}
+      isOpen={isOpen}
+      onOpenChange={onOpenChange}
+      onChange={(date) => {
+        onChange(date?.toString() ?? '')
+        if (date && (!min || date.compare(min) >= 0) && (isOpen || !value)) {
+          onConfirm?.()
+        }
+      }}
     >
-      <Label>{label}</Label>
+      <Label className={overlay ? s.searchLabel : undefined}>{label}</Label>
       <Group className={s.dateGroup}>
         <DateInput className={s.segments}>
           {(segment) => <DateSegment segment={segment} className={s.segment} />}
@@ -183,7 +209,7 @@ export function DateField({
               className={s.clear}
               onPress={() => {
                 onChange('')
-                setOpen(false)
+                onOpenChange(false)
               }}
             >
               Borrar fecha

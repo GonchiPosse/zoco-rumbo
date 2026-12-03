@@ -11,14 +11,15 @@ import {
   TripSearch,
 } from './components'
 import { useSaved } from './storage'
-import { results } from './travel'
-import { SelectField } from './Fields'
+import { filterStays, results } from './travel'
 import { SeasonalGuide } from './SeasonalGuide'
+import { StayFilters } from './StayFilters'
 import s from './App.module.css'
 
 export function Home() {
   return (
     <>
+      <TripSearch />
       <div className={s.hero}>
         <div>
           <h1>Encontrá tu próximo destino</h1>
@@ -43,7 +44,6 @@ export function Home() {
           </span>
         </Link>
       </div>
-      <TripSearch />
       <Section title="Destinos populares" to="/guia">
         <div className={s.grid}>
           {destinations.map((d) => (
@@ -77,27 +77,9 @@ export function Home() {
   )
 }
 export function SearchPage() {
-  const [params, setParams] = useSearchParams()
+  const [params] = useSearchParams()
   const { bookings } = useSaved()
   const list = results(params, bookings)
-  function filter(key: string, value: string) {
-    const next = new URLSearchParams(params)
-    if (value) next.set(key, value)
-    else next.delete(key)
-    setParams(next, { replace: true, preventScrollReset: true })
-  }
-  function service(value: string) {
-    const next = new URLSearchParams(params)
-    if (next.getAll('servicio').includes(value)) next.delete('servicio', value)
-    else next.append('servicio', value)
-    setParams(next, { replace: true })
-  }
-  function reset() {
-    const next = new URLSearchParams(params)
-    for (const key of ['tipo', 'precio', 'puntaje', 'servicio', 'orden'])
-      next.delete(key)
-    setParams(next, { replace: true })
-  }
   const formKey = ['destino', 'entrada', 'salida', 'huespedes']
     .map((k) => params.get(k))
     .join('/')
@@ -105,76 +87,13 @@ export function SearchPage() {
     <>
       <h1>Alojamientos</h1>
       <TripSearch key={formKey} params={params} />
-      <details className={s.filters}>
-        <summary>
-          <Icon name="tune" />
-          Filtros
-        </summary>
-        <div className={s.filterRow}>
-          <SelectField
-            label="Precio máximo por noche"
-            value={params.get('precio') || ''}
-            onChange={(v) => filter('precio', v)}
-            choices={[
-              { value: '', label: 'Cualquier precio' },
-              { value: '85000', label: '$ 85.000' },
-              { value: '105000', label: '$ 105.000' },
-              { value: '125000', label: '$ 125.000' },
-            ]}
-          />
-          <SelectField
-            label="Calificación mínima"
-            value={params.get('puntaje') || ''}
-            onChange={(v) => filter('puntaje', v)}
-            choices={[
-              { value: '', label: 'Todas' },
-              { value: '9', label: '9 o más' },
-              { value: '9.5', label: '9,5 o más' },
-            ]}
-          />
-          <SelectField
-            label="Tipo de alojamiento"
-            value={params.get('tipo') || ''}
-            onChange={(v) => filter('tipo', v)}
-            choices={[
-              { value: '', label: 'Todos' },
-              ...[...new Set(stays.map((x) => x.kind))].map((kind) => ({
-                value: kind,
-                label: kind,
-              })),
-            ]}
-          />
-          <fieldset>
-            <legend>Servicios</legend>
-            {['Wi-Fi', 'Cocina', 'Desayuno', 'Estacionamiento'].map((k) => (
-              <label className={s.checkbox} key={k}>
-                <input
-                  type="checkbox"
-                  checked={params.getAll('servicio').includes(k)}
-                  onChange={() => service(k)}
-                />
-                {k}
-              </label>
-            ))}
-          </fieldset>
-        </div>
-        <button className={s.secondary} onClick={reset}>
-          Limpiar filtros
-        </button>
-      </details>
       <div className={s.sectionTitle}>
         <h2 aria-live="polite">
           {list.length} {list.length === 1 ? 'alojamiento' : 'alojamientos'}
         </h2>
-        <SelectField
-          label="Ordenar por"
-          value={params.get('orden') || ''}
-          onChange={(v) => filter('orden', v)}
-          choices={[
-            { value: '', label: 'Popularidad' },
-            { value: 'precio', label: 'Menor precio' },
-            { value: 'puntaje', label: 'Mejor calificación' },
-          ]}
+        <StayFilters
+          candidates={stays}
+          countResults={(draft) => results(draft, bookings).length}
         />
       </div>
       {list.length ? (
@@ -319,16 +238,40 @@ export function GuideDetail() {
           ))}
         </div>
       </section>
-      <Section title={'Dónde alojarse en ' + dest.name}>
-        <div className={s.grid}>
-          {stays
-            .filter((stay) => stay.destination === dest.id)
-            .map((stay) => (
-              <StayCard key={stay.id} stay={stay} />
-            ))}
-        </div>
-      </Section>
+      <DestinationStays key={dest.id} dest={dest} />
     </>
+  )
+}
+
+function DestinationStays({ dest }: { dest: Destination }) {
+  const [params] = useSearchParams()
+  const candidates = stays.filter((stay) => stay.destination === dest.id)
+  const list = filterStays(candidates, params)
+
+  return (
+    <section className={s.section}>
+      <div className={s.sectionTitle}>
+        <div>
+          <h2>Dónde alojarse en {dest.name}</h2>
+          <p aria-live="polite">
+            {list.length} {list.length === 1 ? 'alojamiento' : 'alojamientos'}
+          </p>
+        </div>
+        <StayFilters
+          candidates={candidates}
+          countResults={(draft) => filterStays(candidates, draft).length}
+        />
+      </div>
+      {list.length ? (
+        <div className={s.grid}>
+          {list.map((stay) => <StayCard key={stay.id} stay={stay} />)}
+        </div>
+      ) : (
+        <Empty title="No encontramos alojamientos con esos filtros">
+          <p>Probá ampliando los filtros para ver más opciones en {dest.name}.</p>
+        </Empty>
+      )}
+    </section>
   )
 }
 export function ActivityPage() {

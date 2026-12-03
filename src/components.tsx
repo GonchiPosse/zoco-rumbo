@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   destinations,
@@ -10,16 +10,17 @@ import {
 } from './catalog'
 import { dateError, readSearch, setSearch, today, type Dates } from './travel'
 import { toggleFavorite, useSaved } from './storage'
-import { DateField, SelectField } from './Fields'
+import { DateField, SelectField, type FieldOverlay } from './Fields'
 import s from './App.module.css'
 
 export function Icon({
   name,
 }: {
-  name: 'heart' | 'search' | 'pin' | 'trip' | 'mountain' | 'check' | 'tune' | 'back'
+  name: 'heart' | 'search' | 'pin' | 'trip' | 'mountain' | 'check' | 'tune' | 'back' | 'close'
 }) {
   const shapes = {
     back: <path d="M20 12H4m7-7-7 7 7 7" />,
+    close: <path d="m6 6 12 12M18 6 6 18" />,
     heart: (
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
     ),
@@ -164,12 +165,27 @@ export function StayCard({ stay, query = '' }: { stay: Stay; query?: string }) {
     </article>
   )
 }
+type SearchField = 'destination' | keyof Dates
+type SearchFlow = {
+  overlayFor: (field: SearchField) => FieldOverlay
+  advanceFrom: (field: SearchField) => void
+}
+
+const nextSearchStep = {
+  destination: 'arrival',
+  arrival: 'departure',
+  departure: 'guests',
+  guests: 'submit',
+} as const
+
 export function DateFields({
   value,
   onChange,
+  flow,
 }: {
   value: Dates
   onChange: (v: Dates) => void
+  flow?: SearchFlow
 }) {
   return (
     <>
@@ -178,6 +194,8 @@ export function DateFields({
         value={value.arrival}
         minimum={today()}
         onChange={(arrival) => onChange({ ...value, arrival })}
+        overlay={flow?.overlayFor('arrival')}
+        onConfirm={flow && (() => flow.advanceFrom('arrival'))}
       />
       <DateField
         label="Salida"
@@ -185,6 +203,8 @@ export function DateFields({
         minimum={value.arrival >= today() ? value.arrival : today()}
         afterMinimum={value.arrival >= today()}
         onChange={(departure) => onChange({ ...value, departure })}
+        overlay={flow?.overlayFor('departure')}
+        onConfirm={flow && (() => flow.advanceFrom('departure'))}
       />
       <SelectField
         label="Huéspedes"
@@ -194,6 +214,8 @@ export function DateFields({
           label: n + (n === 1 ? ' persona' : ' personas'),
         }))}
         onChange={(guests) => onChange({ ...value, guests: Number(guests) })}
+        overlay={flow?.overlayFor('guests')}
+        onConfirm={flow && (() => flow.advanceFrom('guests'))}
       />
     </>
   )
@@ -205,7 +227,28 @@ export function TripSearch({
 }) {
   const [value, setValue] = useState(() => readSearch(params))
   const [error, setError] = useState('')
+  const [step, setStep] = useState<SearchField | 'submit' | null>(null)
+  const searchButton = useRef<HTMLButtonElement>(null)
   const navigate = useNavigate()
+
+  useEffect(() => {
+    if (step !== 'submit') return
+    // Let the last popover restore focus before moving it to the submit button.
+    const frame = requestAnimationFrame(() => searchButton.current?.focus())
+    return () => cancelAnimationFrame(frame)
+  }, [step])
+
+  const flow: SearchFlow = {
+    overlayFor: (field) => ({
+      isOpen: step === field,
+      onOpenChange: (open) => {
+        if (open) setStep(field)
+        else setStep((current) => current === field ? null : current)
+      },
+    }),
+    advanceFrom: (field) => setStep(nextSearchStep[field]),
+  }
+
   function submit(e: FormEvent) {
     e.preventDefault()
     const issue = dateError(value)
@@ -218,23 +261,47 @@ export function TripSearch({
       aria-label="Buscar alojamiento"
       onSubmit={submit}
     >
-      <SelectField
-        label="Destino"
-        value={value.destination}
-        choices={[
-          { value: '', label: 'Todos los destinos' },
-          ...destinations.map((d) => ({ value: d.id, label: d.name })),
-        ]}
-        onChange={(destination) => setValue({ ...value, destination })}
-      />
-      <DateFields
-        value={value}
-        onChange={(dates) => setValue({ ...value, ...dates })}
-      />
-      <button className={s.primary}>
-        <Icon name="search" />
-        Buscar
-      </button>
+      <div className={s.searchBar}>
+        <div className={s.searchDestination}>
+          <SelectField
+            label="Destino"
+            value={value.destination}
+            choices={[
+              { value: '', label: 'Todos los destinos' },
+              ...destinations.map((d) => ({ value: d.id, label: d.name })),
+            ]}
+            onChange={(destination) => {
+              setValue((current) => ({ ...current, destination }))
+              setError('')
+            }}
+            overlay={flow.overlayFor('destination')}
+            onConfirm={() => flow.advanceFrom('destination')}
+          />
+        </div>
+        <DateFields
+          value={value}
+          flow={flow}
+          onChange={({ arrival, departure, guests }) => {
+            setValue((current) => ({
+              ...current,
+              arrival,
+              departure: arrival !== current.arrival && departure <= arrival
+                ? ''
+                : departure,
+              guests,
+            }))
+            setError('')
+          }}
+        />
+        <button
+          ref={searchButton}
+          type="submit"
+          className={`${s.primary} ${s.searchButton}`}
+        >
+          <Icon name="search" />
+          Buscar
+        </button>
+      </div>
       {error && (
         <p className={s.error} role="alert">
           {error}
