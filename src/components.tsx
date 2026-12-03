@@ -16,9 +16,10 @@ import s from './App.module.css'
 export function Icon({
   name,
 }: {
-  name: 'heart' | 'search' | 'pin' | 'trip' | 'mountain' | 'check' | 'tune'
+  name: 'heart' | 'search' | 'pin' | 'trip' | 'mountain' | 'check' | 'tune' | 'back'
 }) {
   const shapes = {
+    back: <path d="M20 12H4m7-7-7 7 7 7" />,
     heart: (
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
     ),

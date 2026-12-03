@@ -280,7 +280,8 @@ export function GuideDetail() {
   if (!dest) return <Missing />
   return (
     <>
-      <Link className={s.textLink} to="/guia">
+      <Link className={s.textLink + ' ' + s.backLink} to="/guia">
+        <Icon name="back" />
         Volver a la guía
       </Link>
       <div className={s.intro}>

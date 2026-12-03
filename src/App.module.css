@@ -368,13 +368,12 @@
   outline-offset: -3px;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .photoFrame img,
-  .heroPhoto img {
+  a[href] > .photoFrame img,
+  a[href].heroPhoto img {
     transition: transform 220ms ease-out;
   }
-  .photoFrame:hover img,
-  a:hover > .photoFrame img,
-  .heroPhoto:hover img {
+  a[href]:hover > .photoFrame img,
+  a[href].heroPhoto:hover img {
     transform: scale(1.045);
   }
 }
@@ -474,8 +473,18 @@
   font-weight: 600;
 }
 .filters summary {
+  list-style: none;
   width: fit-content;
   font-weight: 600;
+}
+.filters summary::-webkit-details-marker {
+  display: none;
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
 }
 .filters summary svg {
   vertical-align: middle;
