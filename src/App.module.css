@@ -350,12 +350,33 @@
   display: grid;
   gap: 7px;
 }
-.destCard a:hover h3,
-.stayCard a:hover h3,
-.idea:hover h3,
-.place a:hover h3,
-.place a:focus-visible h3 {
-  text-decoration: underline;
+.photoFrame,
+.heroPhoto {
+  display: block;
+  overflow: hidden;
+}
+.photoFrame img {
+  display: block;
+}
+.intro .photoFrame,
+.activityDetail .photoFrame,
+.photoFrame:has(.gallery) {
+  border-radius: 15px;
+}
+.destCard a:focus-visible,
+.stayCard a:focus-visible {
+  outline-offset: -3px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photoFrame img,
+  .heroPhoto img {
+    transition: transform 220ms ease-out;
+  }
+  .photoFrame:hover img,
+  a:hover > .photoFrame img,
+  .heroPhoto:hover img {
+    transform: scale(1.045);
+  }
 }
 .meta,
 .score,
@@ -484,7 +505,7 @@
   align-items: center;
   gap: 25px;
 }
-.intro > img,
+.intro .photoFrame img,
 .gallery {
   width: 100%;
   border-radius: 15px;
@@ -759,7 +780,7 @@
   align-items: start;
   gap: 25px;
 }
-.activityDetail > img {
+.activityDetail .photoFrame img {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 15px;

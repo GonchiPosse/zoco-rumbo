@@ -210,7 +210,6 @@ function DestinationFacts({ dest }: { dest: Destination }) {
     loading?: boolean
     error?: boolean
     text?: string
-    coords?: string
   }>({ loading: true })
   const id = dest.wikidataId
   useEffect(() => {
@@ -221,7 +220,7 @@ function DestinationFacts({ dest }: { dest: Destination }) {
     const params = new URLSearchParams({
       action: 'wbgetentities',
       ids: id,
-      props: 'descriptions|claims',
+      props: 'descriptions',
       languages: 'es',
       format: 'json',
       origin: '*',
@@ -234,14 +233,7 @@ function DestinationFacts({ dest }: { dest: Destination }) {
         const entity = (await r.json()).entities?.[id]
         const text = entity?.descriptions?.es?.value
         if (!text) throw new Error()
-        const coord = entity.claims?.P625?.[0]?.mainsnak?.datavalue?.value
-        const coords =
-          coord && [coord.latitude, coord.longitude].every(Number.isFinite)
-            ? [coord.latitude, coord.longitude]
-                .map((n: number) => n.toFixed(3).replace('.', ',') + '°')
-                .join(' / ')
-            : undefined
-        if (active) setState({ text, coords })
+        if (active) setState({ text })
       })
       .catch(() => {
         if (active) setState({ error: true })
@@ -269,10 +261,7 @@ function DestinationFacts({ dest }: { dest: Destination }) {
           </>
         ) : (
           <>
-            <p>
-              {state.text}
-              {state.coords && ' · Coordenadas: ' + state.coords}
-            </p>
+            <p>{state.text}</p>
             <a
               href={'https://www.wikidata.org/wiki/' + id}
               className={s.textLink}
@@ -295,7 +284,9 @@ export function GuideDetail() {
         Volver a la guía
       </Link>
       <div className={s.intro}>
-        <img src={photo(dest.image)} alt={'Paisaje de ' + dest.name} />
+        <span className={s.photoFrame}>
+          <img src={photo(dest.image)} alt={'Paisaje de ' + dest.name} />
+        </span>
         <div>
           <span className={s.meta}>{dest.province}</span>
           <h1>{dest.name}</h1>
@@ -311,11 +302,16 @@ export function GuideDetail() {
         <h2>Lugares y actividades</h2>
         <div className={s.grid}>
           {dest.places.map((p) => (
-            <article key={p.id} className={s.place}>
+            <article key={p.id} className={s.destCard}>
               <Link to={'/guia/' + dest.id + '/actividades/' + p.id}>
-                <h3>{p.name}</h3>
-                <p>{p.description}</p>
-                <span className={s.textLink}>Ver actividad</span>
+                <span className={s.photoFrame}>
+                  <img src={photo(p.image)} alt="" loading="lazy" />
+                </span>
+                <div>
+                  <h3>{p.name}</h3>
+                  <p>{p.description}</p>
+                  <span className={s.textLink}>Ver actividad</span>
+                </div>
               </Link>
               <Favorite id={'lugar:' + p.id} name={p.name} />
             </article>
@@ -345,7 +341,9 @@ export function ActivityPage() {
         Volver a las actividades de {dest.name}
       </Link>
       <article className={s.activityDetail}>
-        <img src={photo(place.image)} alt={place.alt} />
+        <span className={s.photoFrame}>
+          <img src={photo(place.image)} alt={place.alt} />
+        </span>
         <div className={s.stack}>
           <div>
             <span className={s.meta}>

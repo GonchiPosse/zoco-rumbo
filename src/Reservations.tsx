@@ -189,11 +189,13 @@ function StayDetail({ stay }: { stay: Stay }) {
       <div className={s.columns}>
         <div className={s.stack}>
           <div>
-            <img
-              className={s.gallery}
-              src={photo(photos[scene].file)}
-              alt={photos[scene].label}
-            />
+            <span className={s.photoFrame}>
+              <img
+                className={s.gallery}
+                src={photo(photos[scene].file)}
+                alt={photos[scene].label}
+              />
+            </span>
             <div className={s.thumbRow}>
               {photos.map((p, i) => (
                 <button

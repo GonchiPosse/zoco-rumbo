@@ -124,7 +124,9 @@ export function DestinationCard({ dest }: { dest: Destination }) {
   return (
     <article className={s.destCard}>
       <Link to={'/guia/' + dest.id}>
-        <img src={photo(dest.image)} alt="" loading="lazy" />
+        <span className={s.photoFrame}>
+          <img src={photo(dest.image)} alt="" loading="lazy" />
+        </span>
         <div>
           <span className={s.meta}>{dest.province}</span>
           <h3>{dest.name}</h3>
@@ -139,7 +141,9 @@ export function StayCard({ stay, query = '' }: { stay: Stay; query?: string }) {
   return (
     <article className={s.stayCard}>
       <Link to={'/alojamientos/' + stay.id + query}>
-        <img src={photo(stay.image)} alt="" loading="lazy" />
+        <span className={s.photoFrame}>
+          <img src={photo(stay.image)} alt="" loading="lazy" />
+        </span>
         <div className={s.cardCopy}>
           <span className={s.meta}>
             {stay.kind} · {destinationFor(stay.destination).name}
