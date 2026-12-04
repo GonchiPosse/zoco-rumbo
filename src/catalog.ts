@@ -1,9 +1,12 @@
+import { placeReviews, stayReviews, type Review } from './reviews'
+
 export type Place = {
   id: string
   name: string
   description: string
   image: string
   alt: string
+  reviews: Review[]
   experience: string
   tip: string
 }
@@ -30,6 +33,7 @@ export const destinations: Destination[] = [
         id: 'campanario',
         image: 'bariloche',
         alt: 'Lagos de Bariloche vistos desde el Cerro Campanario',
+        reviews: placeReviews['campanario'],
         experience:
           'Desde la cumbre, recorré los distintos balcones para comparar las vistas de los lagos y reconocer las siluetas de la cordillera. Si te gusta la fotografía, buscá también los encuadres entre los árboles.',
         tip: 'Podés organizar la subida a pie o en aerosilla. Si elegís la aerosilla, consultá su funcionamiento antes de salir.',
@@ -41,6 +45,7 @@ export const destinations: Destination[] = [
         id: 'nahuel-huapi',
         image: 'nahuel-huapi',
         alt: 'Vista del lago Nahuel Huapi',
+        reviews: placeReviews['nahuel-huapi'],
         experience:
           'Empezá por la costanera de Bariloche y seguí a pie junto al agua. Alterná los puntos panorámicos con una parada en una playa de piedra para mirar los cambios de luz sobre el lago.',
         tip: 'Elegí un tramo de costa según el tiempo disponible y llevá abrigo para el viento.',
@@ -62,6 +67,7 @@ export const destinations: Destination[] = [
         id: 'san-martin',
         image: 'san-martin',
         alt: 'Parque General San Martín en Mendoza',
+        reviews: placeReviews['san-martin'],
         experience:
           'Entrá por los portones del parque y caminá hacia el lago. El paseo combina avenidas arboladas, el rosedal y sectores donde sentarse a descansar junto al agua.',
         tip: 'Para un paseo corto, concentrá la visita en el lago y sus jardines.',
@@ -73,6 +79,7 @@ export const destinations: Destination[] = [
         id: 'maipu',
         image: 'maipu',
         alt: 'Viñedos de Maipú',
+        reviews: placeReviews['maipu'],
         experience:
           'Elegí una bodega de Maipú y recorré los viñedos con un guía. Según la visita, podés conocer la elaboración del vino, entrar a la sala de barricas y terminar con una degustación.',
         tip: 'Coordiná el turno y el traslado con anticipación. Las distancias entre bodegas pueden ser largas a pie.',
@@ -95,6 +102,7 @@ export const destinations: Destination[] = [
         id: 'beagle',
         image: 'ushuaia',
         alt: 'Vista de Ushuaia desde el canal Beagle',
+        reviews: placeReviews['beagle'],
         experience:
           'Desde el puerto de Ushuaia salen navegaciones para observar la costa desde el agua. Algunos circuitos pasan por islotes con aves marinas y por el faro Les Éclaireurs.',
         tip: 'Compará el itinerario de cada operador y confirmá la salida según el viento.',
@@ -106,6 +114,7 @@ export const destinations: Destination[] = [
         id: 'parque-fueguino',
         image: 'parque-fueguino',
         alt: 'Paisaje del Parque Nacional Tierra del Fuego',
+        reviews: placeReviews['parque-fueguino'],
         experience:
           'Acercate a Bahía Lapataia para caminar por las pasarelas y mirar el encuentro del bosque con el agua. Si querés extender el paseo, elegí uno de los senderos señalizados del parque.',
         tip: 'Consultá en el ingreso qué senderos están habilitados y coordiná el transporte de regreso.',
@@ -127,6 +136,7 @@ export const destinations: Destination[] = [
         id: 'cerro-san-bernardo',
         image: 'cerro-san-bernardo',
         alt: 'Cerro San Bernardo en Salta',
+        reviews: placeReviews['cerro-san-bernardo'],
         experience:
           'Desde la cima podés seguir con la vista la cuadrícula de Salta y el valle que la rodea. Recorré los miradores y buscá las plazas e iglesias que conociste en el centro.',
         tip: 'Podés subir por las escalinatas o consultar el servicio de teleférico desde el parque San Martín.',
@@ -137,6 +147,7 @@ export const destinations: Destination[] = [
         id: 'plaza-9-julio',
         image: 'plaza-9-julio',
         alt: 'Plaza 9 de Julio de Salta',
+        reviews: placeReviews['plaza-9-julio'],
         experience:
           'Dale una vuelta a la plaza bajo las recovas. En un mismo paseo podés observar las fachadas de la Catedral y el Cabildo y detenerte en los cafés que rodean el centro histórico.',
         tip: 'Si querés entrar a los museos o a la Catedral, consultá los horarios de visita de ese día.',
@@ -158,6 +169,7 @@ export const destinations: Destination[] = [
         id: 'cataratas',
         image: 'cataratas',
         alt: 'Saltos de las Cataratas del Iguazú',
+        reviews: placeReviews['cataratas'],
         experience:
           'Recorré las pasarelas del Parque Nacional Iguazú. El Circuito Superior ofrece vistas desde arriba de los saltos, mientras que el Inferior permite acercarse desde otros ángulos entre la vegetación.',
         tip: 'Consultá los circuitos habilitados antes de ir y protegé el teléfono de las salpicaduras.',
@@ -168,6 +180,7 @@ export const destinations: Destination[] = [
         id: 'hito-tres-fronteras',
         image: 'hito-tres-fronteras',
         alt: 'Mirador del Hito Tres Fronteras',
+        reviews: placeReviews['hito-tres-fronteras'],
         experience:
           'Desde el mirador observá la confluencia de los ríos Iguazú y Paraná. Buscá en las orillas opuestas los hitos de Brasil y Paraguay y recorré el paseo costero junto al monumento argentino.',
         tip: 'La última luz del día cambia el color de los ríos. Elegí un punto con vista despejada para sacar fotos.',
@@ -188,6 +201,7 @@ export const destinations: Destination[] = [
         id: 'perito-moreno',
         image: 'perito-moreno',
         alt: 'Vista del glaciar Perito Moreno',
+        reviews: placeReviews['perito-moreno'],
         experience:
           'En el Parque Nacional Los Glaciares, recorré las pasarelas frente al glaciar. Los balcones a distintas alturas permiten apreciar el frente de hielo, sus grietas y la escala de las paredes sobre el lago.',
         tip: 'Elegí los balcones según el desnivel que quieras recorrer y organizá el traslado desde El Calafate.',
@@ -198,6 +212,7 @@ export const destinations: Destination[] = [
         id: 'laguna-nimez',
         image: 'laguna-nimez',
         alt: 'Humedal de la reserva Laguna Nimez',
+        reviews: placeReviews['laguna-nimez'],
         experience:
           'Recorré el sendero de la reserva junto a las lagunas y detenete en los observatorios. Con paciencia podés distinguir aves acuáticas en los juncos y, según la época, flamencos.',
         tip: 'Llevá binoculares si tenés y mantenete en el sendero para observar las aves a distancia.',
@@ -218,11 +233,11 @@ export type Stay = {
   description: string
   room: string
   capacity: number
+  bedrooms: number
   price: number
-  rating: number
-  reviews: number
+  popularity: number
+  reviews: Review[]
   amenities: string[]
-  review: string
 }
 export const stays: Stay[] = [
   {
@@ -236,12 +251,11 @@ export const stays: Stay[] = [
       'Una cabaña entre árboles con cocina equipada y espacio para descansar después de caminar.',
     room: 'Cabaña familiar',
     capacity: 4,
+    bedrooms: 2,
     price: 98000,
-    rating: 9.4,
-    reviews: 86,
+    popularity: 86,
+    reviews: stayReviews['refugio-arrayanes'],
     amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
-    review:
-      'La cocina tenía todo para preparar la cena después de las excursiones.',
   },
   {
     id: 'mirador-del-lago',
@@ -254,11 +268,11 @@ export const stays: Stay[] = [
       'Un departamento luminoso cerca del centro, con cocina propia y acceso a la costanera.',
     room: 'Departamento doble',
     capacity: 2,
+    bedrooms: 1,
     price: 76000,
-    rating: 8.9,
-    reviews: 118,
+    popularity: 118,
+    reviews: stayReviews['mirador-del-lago'],
     amenities: ['Wi-Fi', 'Cocina'],
-    review: 'Pudimos movernos a pie por el centro durante toda la estadía.',
   },
   {
     id: 'patio-de-cuyo',
@@ -271,11 +285,11 @@ export const stays: Stay[] = [
       'Un hotel urbano con desayuno y patio, a pocas cuadras de plazas y restaurantes.',
     room: 'Habitación doble',
     capacity: 2,
+    bedrooms: 1,
     price: 82000,
-    rating: 9.1,
-    reviews: 134,
+    popularity: 134,
+    reviews: stayReviews['patio-de-cuyo'],
     amenities: ['Wi-Fi', 'Desayuno'],
-    review: 'El desayuno temprano nos dejó aprovechar los paseos del día.',
   },
   {
     id: 'casa-del-vinedo',
@@ -288,11 +302,11 @@ export const stays: Stay[] = [
       'Una casa amplia para compartir, con estacionamiento y cocina en la zona de viñedos.',
     room: 'Casa completa',
     capacity: 6,
+    bedrooms: 3,
     price: 146000,
-    rating: 9.6,
-    reviews: 53,
+    popularity: 53,
+    reviews: stayReviews['casa-del-vinedo'],
     amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
-    review: 'El espacio común fue ideal para compartir las comidas en familia.',
   },
   {
     id: 'hosteria-del-canal',
@@ -305,11 +319,11 @@ export const stays: Stay[] = [
       'Una hostería cálida con desayuno, cerca de los paseos por la costa.',
     room: 'Habitación triple',
     capacity: 3,
+    bedrooms: 1,
     price: 105000,
-    rating: 9.2,
-    reviews: 92,
+    popularity: 92,
+    reviews: stayReviews['hosteria-del-canal'],
     amenities: ['Wi-Fi', 'Desayuno', 'Estacionamiento'],
-    review: 'Volver a una habitación cálida después del paseo fue un placer.',
   },
   {
     id: 'suite-austral',
@@ -322,12 +336,11 @@ export const stays: Stay[] = [
       'Una suite para dos con desayuno y acceso a pie a los comercios del centro.',
     room: 'Suite doble',
     capacity: 2,
+    bedrooms: 1,
     price: 121000,
-    rating: 9.5,
-    reviews: 71,
+    popularity: 71,
+    reviews: stayReviews['suite-austral'],
     amenities: ['Wi-Fi', 'Desayuno'],
-    review:
-      'La ubicación nos permitió caminar hasta el puerto con tranquilidad.',
   },
   {
     id: 'bosque-bonito',
@@ -338,12 +351,12 @@ export const stays: Stay[] = [
     image: 'hosteria',
     capacity: 3,
     price: 94000,
+    bedrooms: 1,
     room: 'Habitación triple',
     description:
       'Una base tranquila cerca de la costa oeste con desayuno antes de salir al lago.',
-    review: 'El desayuno nos vino muy bien antes de salir a caminar.',
-    rating: 9,
-    reviews: 40,
+    popularity: 40,
+    reviews: stayReviews['bosque-bonito'],
     amenities: ['Wi-Fi', 'Desayuno'],
   },
   {
@@ -355,12 +368,12 @@ export const stays: Stay[] = [
     image: 'departamento',
     capacity: 4,
     price: 91000,
+    bedrooms: 2,
     room: 'Departamento familiar',
     description:
       'Departamento con cocina cerca de los paseos arbolados de la ciudad.',
-    review: 'Nos gustó poder cocinar y visitar el parque a pie.',
-    rating: 9.1,
-    reviews: 43,
+    popularity: 43,
+    reviews: stayReviews['terraza-cuyana'],
     amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
   },
   {
@@ -372,12 +385,12 @@ export const stays: Stay[] = [
     image: 'cabana',
     capacity: 5,
     price: 132000,
+    bedrooms: 2,
     room: 'Cabaña de dos dormitorios',
     description:
       'Una cabaña con cocina y lugar para dejar el auto entre salidas al valle.',
-    review: 'Tuvimos espacio para los abrigos y el equipaje de todos.',
-    rating: 9.2,
-    reviews: 46,
+    popularity: 46,
+    reviews: stayReviews['cabana-andina'],
     amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
   },
   {
@@ -389,12 +402,12 @@ export const stays: Stay[] = [
     image: 'hosteria',
     capacity: 2,
     price: 79000,
+    bedrooms: 1,
     room: 'Habitación doble',
     description:
       'Hostería con patio para descansar después de recorrer las recovas del centro.',
-    review: 'Aprovechamos el patio al volver de la plaza.',
-    rating: 9,
-    reviews: 49,
+    popularity: 49,
+    reviews: stayReviews['casona-del-valle'],
     amenities: ['Wi-Fi', 'Desayuno'],
   },
   {
@@ -406,11 +419,11 @@ export const stays: Stay[] = [
     image: 'departamento',
     capacity: 4,
     price: 87000,
+    bedrooms: 2,
     room: 'Departamento familiar',
     description: 'Una opción con cocina propia para recorrer Salta en familia.',
-    review: 'La cocina fue práctica para organizar nuestra estadía.',
-    rating: 9.1,
-    reviews: 52,
+    popularity: 52,
+    reviews: stayReviews['balcon-san-bernardo'],
     amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
   },
   {
@@ -422,12 +435,12 @@ export const stays: Stay[] = [
     image: 'hosteria',
     capacity: 3,
     price: 89000,
+    bedrooms: 1,
     room: 'Habitación triple',
     description:
       'Posada con desayuno y jardín para descansar al volver de las cataratas.',
-    review: 'Pudimos desayunar antes de ir al parque.',
-    rating: 9.2,
-    reviews: 55,
+    popularity: 55,
+    reviews: stayReviews['posada-lapachos'],
     amenities: ['Wi-Fi', 'Desayuno'],
   },
   {
@@ -439,12 +452,12 @@ export const stays: Stay[] = [
     image: 'chalet',
     capacity: 6,
     price: 138000,
+    bedrooms: 3,
     room: 'Casa completa',
     description:
       'Casa con cocina amplia y estacionamiento para grupos que recorren Misiones.',
-    review: 'Compartimos la cena cómodamente entre seis.',
-    rating: 9,
-    reviews: 58,
+    popularity: 58,
+    reviews: stayReviews['casa-del-monte'],
     amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
   },
   {
@@ -456,12 +469,12 @@ export const stays: Stay[] = [
     image: 'hotel',
     capacity: 2,
     price: 115000,
+    bedrooms: 1,
     room: 'Habitación doble',
     description:
       'Hotel céntrico con desayuno para quienes salen temprano hacia los glaciares.',
-    review: 'Tuvimos restaurantes cerca y una habitación tranquila.',
-    rating: 9.1,
-    reviews: 61,
+    popularity: 61,
+    reviews: stayReviews['lago-austral'],
     amenities: ['Wi-Fi', 'Desayuno'],
   },
   {
@@ -473,11 +486,11 @@ export const stays: Stay[] = [
     image: 'cabana',
     capacity: 4,
     price: 128000,
+    bedrooms: 2,
     room: 'Cabaña familiar',
     description: 'Cabaña equipada para pasar varios días cerca de la bahía.',
-    review: 'El estacionamiento fue útil para nuestras excursiones.',
-    rating: 9.2,
-    reviews: 64,
+    popularity: 64,
+    reviews: stayReviews['cabana-estepa'],
     amenities: ['Wi-Fi', 'Cocina', 'Estacionamiento'],
   },
 ]
@@ -485,6 +498,14 @@ export const stays: Stay[] = [
 export const destinationFor = (id: string) =>
   destinations.find((item) => item.id === id)!
 export const photo = (name: string) => '/fotos/' + name + '.webp'
+export const bedroomLabel = (count: number) =>
+  count === 1 ? '1 habitación' : count + ' habitaciones'
+
+export const bedroomChoices = Array.from(
+  { length: Math.max(...stays.map((stay) => stay.bedrooms)) },
+  (_, index) => ({ value: String(index + 1), label: bedroomLabel(index + 1) + ' o más' }),
+)
+
 export const money = (value: number) =>
   new Intl.NumberFormat('es-AR', {
     style: 'currency',

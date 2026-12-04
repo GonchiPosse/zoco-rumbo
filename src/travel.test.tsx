@@ -4,15 +4,17 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { stays } from './catalog'
 import { BookingPage, Favorites, StayPage } from './Reservations'
 import { Favorite } from './components'
-import { GuideDetail } from './Explore'
+import { ActivityPage, GuideDetail } from './Explore'
+import { reviewAverage } from './reviews'
 import { book } from './storage'
-import { dateError, filterStays, nights, results } from './travel'
+import { dateError, filterStays, nights, readSearch, results, setSearch } from './travel'
 
 const dates = { arrival: '2092-02-28', departure: '2092-03-01', guests: 2 }
 beforeEach(() => localStorage.clear())
@@ -45,16 +47,14 @@ describe('fechas y búsqueda', () => {
     expect(results(new URLSearchParams('orden=precio'), [])[0].price).toBe(
       76000,
     )
-    expect(results(new URLSearchParams('orden=puntaje'), [])[0].rating).toBe(
-      9.6,
-    )
+    const best = results(new URLSearchParams('orden=puntaje'), [])[0]
+    expect(reviewAverage(best.reviews)).toBe(9.6)
     expect(results(new URLSearchParams('orden=precio-desc'), [])[0].price).toBe(
       146000,
     )
-    expect(results(new URLSearchParams('orden=puntaje-asc'), [])[0].rating).toBe(
-      8.9,
-    )
-    expect(results(new URLSearchParams(), [])[0].reviews).toBe(134)
+    const lowest = results(new URLSearchParams('orden=puntaje-asc'), [])[0]
+    expect(reviewAverage(lowest.reviews)).toBe(8.9)
+    expect(results(new URLSearchParams(), [])[0].id).toBe('patio-de-cuyo')
   })
   it('restringe los filtros a los alojamientos de la localidad', () => {
     const local = stays.filter((stay) => stay.destination === 'bariloche')
@@ -62,6 +62,50 @@ describe('fechas y búsqueda', () => {
     expect(filterStays(local, params).map((stay) => stay.id)).toEqual([
       'mirador-del-lago',
     ])
+  })
+  it('combina habitaciones mínimas con huéspedes y permite quitar el filtro', () => {
+    const query = new URLSearchParams('destino=mendoza&huespedes=4')
+    const search = readSearch(query)
+    const withBedrooms = setSearch(query, { ...search, bedrooms: 3 })
+    expect(readSearch(withBedrooms).bedrooms).toBe(3)
+    expect(results(withBedrooms, []).map((stay) => stay.id)).toEqual(['casa-del-vinedo'])
+    expect(setSearch(withBedrooms, search).has('habitaciones')).toBe(false)
+    withBedrooms.set('huespedes', '7')
+    expect(results(withBedrooms, [])).toHaveLength(0)
+  })
+})
+
+describe('opiniones', () => {
+  it('permite leer todas las opiniones detrás del promedio del alojamiento', () => {
+    render(
+      <MemoryRouter initialEntries={['/alojamientos/refugio-arrayanes']}>
+        <Routes><Route path="/alojamientos/:id" element={<StayPage />} /></Routes>
+      </MemoryRouter>,
+    )
+    const opinions = within(screen.getByRole('region', { name: 'Opiniones' }))
+    expect(opinions.getByText('9,4')).toBeTruthy()
+    expect(opinions.getByText('3 opiniones')).toBeTruthy()
+    expect(opinions.getAllByRole('listitem')).toHaveLength(1)
+    fireEvent.click(opinions.getByRole('button', { name: 'Ver todas las opiniones' }))
+    expect(opinions.getAllByRole('listitem')).toHaveLength(3)
+    for (const review of stays[0].reviews) expect(opinions.getByText(review.text)).toBeTruthy()
+  })
+
+  it('muestra el promedio de la actividad y deja recorrer sus opiniones', () => {
+    render(
+      <MemoryRouter initialEntries={['/guia/bariloche/actividades/campanario']}>
+        <Routes>
+          <Route path="/guia/:id/actividades/:activityId" element={<ActivityPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    const opinions = within(screen.getByRole('region', { name: 'Opiniones' }))
+    expect(opinions.getByText('9,5')).toBeTruthy()
+    expect(opinions.getByText('1 de 3')).toBeTruthy()
+    expect(opinions.getByRole('article').textContent).toContain('9,7 de 10')
+    fireEvent.click(opinions.getByRole('button', { name: 'Opinión siguiente' }))
+    expect(opinions.getByText('2 de 3')).toBeTruthy()
+    expect(opinions.getByRole('article').textContent).toContain('9,2 de 10')
   })
 })
 describe('reservas y favoritos', () => {

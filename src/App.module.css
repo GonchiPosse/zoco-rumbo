@@ -15,6 +15,9 @@
 :global(*) {
   box-sizing: border-box;
 }
+:global(html) {
+  scroll-padding-top: 92px;
+}
 :global(body) {
   margin: 0;
   min-width: 280px;
@@ -117,17 +120,37 @@
   min-width: 0;
 }
 .skip {
-  position: absolute;
+  position: fixed;
+  top: 8px;
   left: -200vw;
   background: var(--surface);
   z-index: 10;
   padding: 12px;
 }
 .skip:focus {
-  left: 0;
+  left: 8px;
 }
 .header {
-  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid rgb(45 48 53 / 14%);
+  background: var(--surface);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 88%), 0 4px 16px rgb(45 48 53 / 9%);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header {
+    background: linear-gradient(180deg, rgb(255 255 255 / 88%), rgb(248 250 245 / 72%));
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .header {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .headerInner,
 .main,
@@ -152,6 +175,7 @@
   display: block;
   width: 89px;
   height: auto;
+  filter: url('/marca/fondo-transparente.svg#fondo-blanco');
 }
 .brand span {
   font-size: 1.35rem;
@@ -234,32 +258,6 @@
 .hero p {
   max-width: 34ch;
 }
-.heroPhoto {
-  min-height: 285px;
-  position: relative;
-}
-.heroPhoto img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.heroPhoto span {
-  position: absolute;
-  bottom: 15px;
-  right: 15px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: var(--surface);
-  padding: 5px 9px;
-  border-radius: 5px;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.heroPhoto svg {
-  width: 15px;
-}
 .textLink {
   font-weight: 600;
   font-size: 0.875rem;
@@ -281,8 +279,8 @@
   text-decoration: none;
 }
 .primary {
-  background: var(--action-green);
-  color: #fff;
+  background: var(--accent);
+  color: var(--ink);
   font-weight: 700;
   border: 1px solid transparent;
 }
@@ -290,16 +288,26 @@
   background: var(--surface);
   border: 1px solid var(--border);
 }
-.primary:hover,
 .secondary:hover,
 .favorite:hover {
   border-color: var(--ink);
 }
-:global(button:enabled:is(:active, [data-pressed])),
+:global(button:enabled:is(:active, [data-pressed]):where(:not([data-dropdown-trigger]))),
 :global([role='button'][data-pressed]:not([data-disabled])),
 a:is(.primary, .secondary):active {
   background-color: #17191c;
   color: #fff;
+}
+@media (hover: hover) {
+  .primary:hover:where(:not(:disabled, :active, [data-pressed])) {
+    border-color: var(--action-green);
+    background-color: #a0b000;
+  }
+}
+button.primary:enabled:is(:active, [data-pressed]),
+a.primary:active {
+  border-color: var(--action-green);
+  background-color: var(--action-green);
 }
 @media (prefers-reduced-motion: no-preference) {
   :global(button:enabled),
@@ -314,7 +322,7 @@ a:is(.primary, .secondary):active {
 }
 .searchBar {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)) auto;
   align-items: center;
   gap: 4px;
   padding: 6px;
@@ -393,15 +401,13 @@ a:is(.primary, .secondary):active {
   display: grid;
   gap: 7px;
 }
-.photoFrame,
-.heroPhoto {
+.photoFrame {
   display: block;
   overflow: hidden;
 }
 .photoFrame img {
   display: block;
 }
-.intro .photoFrame,
 .activityDetail .photoFrame,
 .photoFrame:has(.gallery) {
   border-radius: 15px;
@@ -411,12 +417,10 @@ a:is(.primary, .secondary):active {
   outline-offset: -3px;
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a[href] > .photoFrame img,
-  a[href].heroPhoto img {
+  a[href] > .photoFrame img {
     transition: transform 220ms ease-out;
   }
-  a[href]:hover > .photoFrame img,
-  a[href].heroPhoto:hover img {
+  a[href]:hover > .photoFrame img {
     transform: scale(1.045);
   }
 }
@@ -431,6 +435,11 @@ a:is(.primary, .secondary):active {
 .idea p,
 .place p {
   font-size: 0.9375rem;
+}
+.cardCopy .stayDetails {
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .score {
   display: flex;
@@ -549,7 +558,6 @@ a:is(.primary, .secondary):active {
   align-items: center;
   gap: 25px;
 }
-.intro .photoFrame img,
 .gallery {
   width: 100%;
   border-radius: 15px;
@@ -583,9 +591,17 @@ a:is(.primary, .secondary):active {
   gap: 10px;
   flex-wrap: wrap;
 }
+.thumbRow {
+  margin-top: 12px;
+  gap: 10px 18px;
+}
 .thumbRow button[aria-pressed='true'] {
   border-color: var(--ink);
   font-weight: 700;
+}
+.staySubheading,
+.stayReviews h2 {
+  font-size: clamp(1.15rem, 1.65vw, 1.375rem);
 }
 .amenities {
   padding: 0;
@@ -656,20 +672,27 @@ a:is(.primary, .secondary):active {
   .headerInner nav {
     gap: 15px;
   }
+  .searchBar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 24px;
+  }
+  .searchButton {
+    width: 100%;
+  }
   .grid {
     gap: 20px;
   }
 }
 @media (max-width: 760px) {
+  :global(html) {
+    scroll-padding-top: 150px;
+  }
   .searchBar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-radius: 24px;
   }
-  .searchDestination {
-    grid-column: 1 / -1;
-  }
+  .searchDestination,
   .searchButton {
-    width: 100%;
+    grid-column: 1 / -1;
   }
   .headerInner {
     flex-wrap: wrap;
@@ -693,9 +716,6 @@ a:is(.primary, .secondary):active {
   }
   .hero {
     grid-template-columns: 1fr 1fr;
-  }
-  .heroPhoto {
-    min-height: 210px;
   }
   .main {
     padding-top: 20px;
@@ -761,9 +781,6 @@ a:is(.primary, .secondary):active {
   .hero > div {
     padding: 20px;
     gap: 10px;
-  }
-  .heroPhoto {
-    min-height: 165px;
   }
   .grid {
     grid-template-columns: minmax(0, 1fr);

@@ -8,13 +8,13 @@ import {
   ModalOverlay,
 } from 'react-aria-components'
 import { useSearchParams } from 'react-router-dom'
-import { money, type Stay } from './catalog'
+import { bedroomChoices, money, type Stay } from './catalog'
 import { Icon } from './components'
 import { SelectField } from './Fields'
 import app from './App.module.css'
 import s from './StayFilters.module.css'
 
-const singleFilters = ['tipo', 'precio', 'puntaje'] as const
+const singleFilters = ['tipo', 'habitaciones', 'precio', 'puntaje'] as const
 type SingleFilter = (typeof singleFilters)[number]
 
 const prices = [85000, 105000, 125000].map((price) => ({
@@ -125,6 +125,13 @@ function FilterForm({ params, candidates, countResults, onApply, onClose }: {
           label="Tipo de alojamiento"
           choices={types.map((type) => ({ value: type, label: type }))}
           value={draft.get('tipo') || ''}
+          onChange={choose}
+        />
+        <FilterChoices
+          name="habitaciones"
+          label="Habitaciones mínimas"
+          choices={bedroomChoices}
+          value={draft.get('habitaciones') || ''}
           onChange={choose}
         />
         <FilterChoices

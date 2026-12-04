@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import {
   destinations,
   destinationFor,
+  bedroomChoices,
+  bedroomLabel,
   money,
   photo,
   type Stay,
@@ -11,15 +13,20 @@ import {
 import { dateError, readSearch, setSearch, today, type Dates } from './travel'
 import { toggleFavorite, useSaved } from './storage'
 import { DateField, SelectField, type FieldOverlay } from './Fields'
+import { formatRating, reviewAverage, type Review } from './reviews'
 import s from './App.module.css'
 
 export function Icon({
   name,
 }: {
-  name: 'heart' | 'search' | 'pin' | 'trip' | 'mountain' | 'check' | 'tune' | 'back' | 'close'
+  name: 'heart' | 'search' | 'trip' | 'mountain' | 'check' | 'tune' | 'back'
+    | 'close' | 'forward' | 'play' | 'pause'
 }) {
   const shapes = {
     back: <path d="M20 12H4m7-7-7 7 7 7" />,
+    forward: <path d="M4 12h16m-7-7 7 7-7 7" />,
+    play: <path d="m9 5 11 7-11 7Z" />,
+    pause: <path d="M9 5v14m6-14v14" />,
     close: <path d="m6 6 12 12M18 6 6 18" />,
     heart: (
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
@@ -28,12 +35,6 @@ export function Icon({
       <>
         <circle cx="10" cy="10" r="6.5" />
         <path d="m15 15 5 5" />
-      </>
-    ),
-    pin: (
-      <>
-        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
-        <circle cx="12" cy="10" r="2.2" />
       </>
     ),
     trip: (
@@ -152,10 +153,10 @@ export function StayCard({ stay, query = '' }: { stay: Stay; query?: string }) {
           </span>
           <h3>{stay.name}</h3>
           <p>{stay.description}</p>
-          <div className={s.score}>
-            <b>{stay.rating.toFixed(1).replace('.', ',')}</b> {stay.reviews}{' '}
-            opiniones
-          </div>
+          <p className={s.stayDetails}>
+            Hasta {stay.capacity} huéspedes · {bedroomLabel(stay.bedrooms)}
+          </p>
+          <ReviewSummary reviews={stay.reviews} />
           <div className={s.price}>
             <strong>{money(stay.price)}</strong> por noche
           </div>
@@ -165,7 +166,18 @@ export function StayCard({ stay, query = '' }: { stay: Stay; query?: string }) {
     </article>
   )
 }
-type SearchField = 'destination' | keyof Dates
+
+export function ReviewSummary({ reviews }: { reviews: readonly Review[] }) {
+  if (!reviews.length) return <span className={s.score}>Sin opiniones</span>
+  const score = formatRating(reviewAverage(reviews))
+  return (
+    <span className={s.score}>
+      <b>{score}</b>
+      <span>{reviews.length} {reviews.length === 1 ? 'opinión' : 'opiniones'}</span>
+    </span>
+  )
+}
+type SearchField = 'destination' | 'bedrooms' | keyof Dates
 type SearchFlow = {
   overlayFor: (field: SearchField) => FieldOverlay
   advanceFrom: (field: SearchField) => void
@@ -176,6 +188,7 @@ const nextSearchStep = {
   arrival: 'departure',
   departure: 'guests',
   guests: 'submit',
+  bedrooms: 'submit',
 } as const
 
 export function DateFields({
@@ -292,6 +305,17 @@ export function TripSearch({
             }))
             setError('')
           }}
+        />
+        <SelectField
+          label="Habitaciones"
+          value={value.bedrooms ? String(value.bedrooms) : ''}
+          choices={[{ value: '', label: 'Indistinto' }, ...bedroomChoices]}
+          onChange={(bedrooms) => {
+            setValue((current) => ({ ...current, bedrooms: Number(bedrooms) }))
+            setError('')
+          }}
+          overlay={flow.overlayFor('bedrooms')}
+          onConfirm={() => flow.advanceFrom('bedrooms')}
         />
         <button
           ref={searchButton}

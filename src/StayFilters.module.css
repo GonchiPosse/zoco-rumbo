@@ -10,11 +10,17 @@
   width: 12.5rem;
   max-width: 100%;
 }
+.toolbar button:where([aria-haspopup='listbox']) {
+  background-color: white;
+}
 .trigger {
-  border-color: var(--action-green);
   border-radius: 999px;
-  background-color: #eef1d7;
+  background-color: white;
   color: var(--ink);
+}
+.trigger[data-hovered] {
+  border-color: var(--action-green);
+  background-color: #eef1d7;
 }
 .count {
   display: grid;

@@ -31,7 +31,7 @@ En la guía podés guardar destinos y lugares, consultar Wikidata y continuar ha
 - React Router mantiene búsqueda, fechas, filtros y orden en la URL. Los datos de sesión se guardan en el navegador y se actualizan entre pestañas del mismo origen. Los enlaces a búsquedas funcionan al abrirlos directamente en el servidor de desarrollo.
 - La guía consulta la Action API de Wikidata mediante `fetch` en `https://www.wikidata.org/w/api.php`. Usa `action=wbgetentities`, el identificador estable de cada destino, idioma español y la descripción del destino. Muestra la atribución y ofrece reintentar ante problemas de conexión. El catálogo y el flujo de reserva se sirven localmente. [Documentación de acceso a Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access)
 - La ejecución no requiere claves ni variables de entorno. Rollup utiliza su distribución WebAssembly para mantener compatibilidad con equipos Windows que restringen módulos nativos.
-- Se usa Montserrat local y el recorte original de la palabra ZOCO del PDF. La paleta y los radios siguen el sistema de diseño aportado. Las fotos están incluidas en el proyecto con sus [créditos y licencias](public/fotos/creditos.txt).
+- Se usa Montserrat local y el recorte original de la palabra ZOCO del PDF. La paleta y los radios siguen el sistema de diseño aportado. Las fotos y los videos se incluyen con sus fuentes y licencias. [Fotos](public/fotos/creditos.txt) · [Videos](public/videos/fuentes.txt).
 
 ## Organización
 

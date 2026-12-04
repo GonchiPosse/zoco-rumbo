@@ -6,6 +6,7 @@ import {
   Empty,
   Favorite,
   Icon,
+  ReviewSummary,
   Section,
   StayCard,
   TripSearch,
@@ -14,6 +15,10 @@ import { useSaved } from './storage'
 import { filterStays, results } from './travel'
 import { SeasonalGuide } from './SeasonalGuide'
 import { StayFilters } from './StayFilters'
+import { DestinationGallery } from './DestinationGallery'
+import { DestinationVideo } from './DestinationVideo'
+import { homePhotos } from './destinationPhotos'
+import { PlaceReviews } from './ReviewPanels'
 import s from './App.module.css'
 
 export function Home() {
@@ -28,21 +33,7 @@ export function Home() {
             Explorar la guía turística
           </Link>
         </div>
-        <Link
-          className={s.heroPhoto}
-          to="/guia/bariloche"
-          aria-label="Ver la guía de Bariloche"
-        >
-          <img
-            src={photo('portada-bariloche')}
-            alt="Hotel Llao Llao visto desde Puerto Pañuelo, Bariloche"
-            fetchPriority="high"
-          />
-          <span>
-            <Icon name="pin" />
-            Bariloche, Río Negro
-          </span>
-        </Link>
+        <DestinationGallery label="Fotos de destinos" photos={homePhotos} />
       </div>
       <Section title="Destinos populares" to="/guia">
         <div className={s.grid}>
@@ -80,7 +71,7 @@ export function SearchPage() {
   const [params] = useSearchParams()
   const { bookings } = useSaved()
   const list = results(params, bookings)
-  const formKey = ['destino', 'entrada', 'salida', 'huespedes']
+  const formKey = ['destino', 'entrada', 'salida', 'huespedes', 'habitaciones']
     .map((k) => params.get(k))
     .join('/')
   return (
@@ -204,9 +195,7 @@ export function GuideDetail() {
         Volver a la guía
       </Link>
       <div className={s.intro}>
-        <span className={s.photoFrame}>
-          <img src={photo(dest.image)} alt={'Paisaje de ' + dest.name} />
-        </span>
+        <DestinationVideo key={dest.id} destination={dest} />
         <div>
           <span className={s.meta}>{dest.province}</span>
           <h1>{dest.name}</h1>
@@ -230,6 +219,7 @@ export function GuideDetail() {
                 <div>
                   <h3>{p.name}</h3>
                   <p>{p.description}</p>
+                  <ReviewSummary reviews={p.reviews} />
                   <span className={s.textLink}>Ver actividad</span>
                 </div>
               </Link>
@@ -238,7 +228,7 @@ export function GuideDetail() {
           ))}
         </div>
       </section>
-      <DestinationStays key={dest.id} dest={dest} />
+      <DestinationStays key={'stays:' + dest.id} dest={dest} />
     </>
   )
 }
@@ -281,7 +271,8 @@ export function ActivityPage() {
   if (!dest || !place) return <Missing />
   return (
     <>
-      <Link className={s.textLink} to={'/guia/' + dest.id + '#lugares'}>
+      <Link className={`${s.textLink} ${s.backLink}`} to={'/guia/' + dest.id + '#lugares'}>
+        <Icon name="back" />
         Volver a las actividades de {dest.name}
       </Link>
       <article className={s.activityDetail}>
@@ -308,6 +299,7 @@ export function ActivityPage() {
           </section>
         </div>
       </article>
+      <PlaceReviews key={place.id} reviews={place.reviews} />
     </>
   )
 }

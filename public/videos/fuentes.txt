@@ -1,0 +1,33 @@
+Zoco Rumbo — Fuentes de los videos panorámicos
+
+Las tomas de video se recortaron, redimensionaron y publicaron sin audio. En Mendoza y Salta el movimiento panorámico se generó a partir de fotografías reales.
+
+bariloche.mp4 — Aerial View Over Bariloche, Argentina Landscape
+Fuente: https://www.pexels.com/video/aerial-view-over-bariloche-argentina-landscape-33665907/
+Licencia: https://www.pexels.com/license/
+
+ushuaia.mp4 — Breathtaking Aerial of Ushuaia at Sunset
+Fuente: https://www.pexels.com/video/breathtaking-aerial-of-ushuaia-at-sunset-36758608/
+Licencia: https://www.pexels.com/license/
+
+iguazu.mp4 — Cascadas del Iguazú en varios pisos escalonadas
+Autoría: Brandon Antonio Segura Torres y Priscilla Vieto Bonilla
+Fuente: https://commons.wikimedia.org/wiki/File:Cascadas_del_Iguaz%C3%BA_en_varios_pisos_escalonadas.webm
+Licencia: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+calafate.mp4 — Παγετώνας Περίτο Μορένο
+Autoría: Μαυρικιώτης
+Fuente: https://commons.wikimedia.org/wiki/File:%CE%A0%CE%B1%CE%B3%CE%B5%CF%84%CF%8E%CE%BD%CE%B1%CF%82_%CE%A0%CE%B5%CF%81%CE%AF%CF%84%CE%BF_%CE%9C%CE%BF%CF%81%CE%AD%CE%BD%CE%BF.ogv
+Licencia: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+mendoza.mp4 — Panoramas animados de los viñedos y la Plaza Independencia
+Viñedos: David, CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Vineyard_in_Mendoza,_Argentina.jpg
+Plaza Independencia: metal-dog, CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Mendoza_Argentina_Independence_Square.jpg
+Licencia del montaje: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
+
+salta.mp4 — Panoramas animados desde el cerro San Bernardo y en la Plaza 9 de Julio
+Cerro San Bernardo: M.K.O., CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Vista_panoramica_de_la_ciudad_de_Salta_desde_la_cima_del_cerro_San_Bernardo.jpg
+Plaza 9 de Julio: P. Hughes, CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Salta_-_Plaza_9_de_Julio.jpg
+Licencia del montaje: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+
+Las portadas WebP del reproductor se extrajeron de los videos y conservan su atribución y licencia correspondientes.

@@ -85,7 +85,7 @@ export function SelectField({
       }}
     >
       <Label className={overlay ? s.searchLabel : undefined}>{label}</Label>
-      <Button className={s.trigger}>
+      <Button className={s.trigger} data-dropdown-trigger>
         <SelectValue />
         <Glyph kind="down" />
       </Button>
@@ -166,6 +166,7 @@ export function DateField({
         </DateInput>
         <Button
           className={s.openCalendar}
+          data-dropdown-trigger
           aria-label={'Abrir calendario de ' + label.toLowerCase()}
         >
           <Glyph kind="calendar" />

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
+  bedroomLabel,
   destinationFor,
   destinations,
   money,
@@ -18,6 +19,7 @@ import {
   StayCard,
 } from './components'
 import { Missing } from './Explore'
+import { StayReviews } from './ReviewPanels'
 import { book, useSaved } from './storage'
 import {
   available,
@@ -215,9 +217,10 @@ function StayDetail({ stay }: { stay: Stay }) {
             <p>{stay.description}</p>
           </section>
           <section>
-            <h2>Habitación y servicios</h2>
+            <h2 className={s.staySubheading}>Capacidad y servicios</h2>
             <p>
               {stay.room} · Hasta {stay.capacity} huéspedes ·{' '}
+              {bedroomLabel(stay.bedrooms)} ·{' '}
               {money(stay.price)} por noche
             </p>
             <ul className={s.amenities}>
@@ -229,14 +232,7 @@ function StayDetail({ stay }: { stay: Stay }) {
               ))}
             </ul>
           </section>
-          <section>
-            <h2>Opiniones</h2>
-            <p className={s.score}>
-              <b>{stay.rating.toFixed(1).replace('.', ',')}</b>
-              {stay.reviews} opiniones
-            </p>
-            <blockquote>“{stay.review}”</blockquote>
-          </section>
+          <StayReviews reviews={stay.reviews} />
           <Link className={s.textLink} to={'/guia/' + dest.id}>
             Conocé {dest.name}
           </Link>
