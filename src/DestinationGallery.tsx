@@ -19,13 +19,9 @@ export function DestinationGallery({ photos, label }: {
   const inView = useInView(frame)
   const reducedMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
-  const [playback, setPlayback] = useState<boolean | null>(null)
-  const [hovered, setHovered] = useState(false)
-  const [linkFocused, setLinkFocused] = useState(false)
   const active = photos[index]
   const nextPhoto = photos[(index + 1) % photos.length].image
-  const playing = playback ?? !reducedMotion
-  const rotating = playing && inView && !hovered && !linkFocused
+  const rotating = inView && !reducedMotion && photos.length > 1
 
   useEffect(() => {
     const image = new Image()
@@ -40,13 +36,12 @@ export function DestinationGallery({ photos, label }: {
     return () => window.clearTimeout(timer)
   }, [index, photos.length, rotating])
 
-  function select(next: number) {
-    setPlayback(false)
-    setIndex((next + photos.length) % photos.length)
+  function move(offset: number) {
+    setIndex((current) => (current + offset + photos.length) % photos.length)
   }
 
   const caption = (
-    <span className={s.caption} aria-live={playing ? 'off' : 'polite'}>
+    <span className={s.caption} aria-live={rotating ? 'off' : 'polite'}>
       <strong>{active.location}</strong>
       <span>{active.detail}</span>
     </span>
@@ -57,8 +52,6 @@ export function DestinationGallery({ photos, label }: {
       className={s.gallery}
       aria-label={label}
       aria-roledescription="carrusel"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
     >
       <div className={s.frame} ref={frame}>
         <div className={s.images} role="img" aria-label={`${active.detail}, ${active.location}`}>
@@ -82,24 +75,15 @@ export function DestinationGallery({ photos, label }: {
           className={s.photoLink}
           to={active.to}
           aria-label={'Ver la guía de ' + active.location}
-          onFocus={() => setLinkFocused(true)}
-          onBlur={() => setLinkFocused(false)}
         >
           {caption}
         </Link>
       </div>
       <div className={s.controls} role="group" aria-label="Controles de la portada">
-        <button type="button" aria-label="Foto anterior" onClick={() => select(index - 1)}>
+        <button type="button" aria-label="Foto anterior" onClick={() => move(-1)}>
           <Icon name="back" />
         </button>
-        <button
-          type="button"
-          aria-label={playing ? 'Pausar fotos' : 'Reproducir fotos'}
-          onClick={() => setPlayback(!playing)}
-        >
-          <Icon name={playing ? 'pause' : 'play'} />
-        </button>
-        <button type="button" aria-label="Foto siguiente" onClick={() => select(index + 1)}>
+        <button type="button" aria-label="Foto siguiente" onClick={() => move(1)}>
           <Icon name="forward" />
         </button>
       </div>
